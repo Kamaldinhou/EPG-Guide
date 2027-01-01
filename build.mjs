@@ -9,9 +9,9 @@ import { writeFileSync } from "node:fs";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { execFileSync } from "node:child_process";
 
-const IDS = new Set(["#Vamos.es", "15dfb8d87e3ee7ebe4d4476d1d19eaae.teams", "20.it", "360.tr", "430106", "445700", "465006", "480054", "480057", "4k_DIGITAL_Mono_AR.bein", "4seven.uk", "8e0bb4b7ca7c5ea1af52427462297f38", "9e545e4543ef52bda9d68842fb583f19", ":ŠPORT.HD.sk", "A.HABER.tr", "A.SPOR.tr", "A2.tr", "ACC.Digital.Network.us2.teams", "ACC.Network.us2.teams", "ATV.tr", "AflamTV.ma", "AlAoula.ma", "AlMaghribia.ma", "Alkass_10_AR.bein", "Alkass_1_AR.bein", "Alkass_2_AR.bein", "Alkass_3_AR.bein", "Alkass_4_AR.bein", "Alkass_5_AR.bein", "Alkass_6_AR.bein", "Alkass_7_AR.bein", "Alkass_8_AR.bein", "Alkass_9_AR.bein", "Altitude.Sports.us2.teams", "Antena.3.es", "Arena.Adrenalin.rs", "Arena.Esport.HD.(RS).rs", "Arena.Fight.HD.(RS).rs", "Arena.PREMIUM.1.rs", "Arena.PREMIUM.2.rs", "Arena.PREMIUM.3.rs", "Arena.PREMIUM.4.rs", "Arena.PREMIUM.5.rs", "Arena.Sport.1.HD.hr", "Arena.Sport.1.rs", "Arena.Sport.10.HD.hr", "Arena.Sport.10.rs", "Arena.Sport.1x2..rs", "Arena.Sport.2.HD.hr", "Arena.Sport.2.rs", "Arena.Sport.3.HD.hr", "Arena.Sport.3.rs", "Arena.Sport.4.HD.hr", "Arena.Sport.4.rs", "Arena.Sport.5.HD.hr", "Arena.Sport.5.rs", "Arena.Sport.6.HD.hr", "Arena.Sport.6.rs", "Arena.Sport.7.HD.hr", "Arena.Sport.7.rs", "Arena.Sport.8.HD.hr", "Arena.Sport.8.rs", "Arena.Sport.9.HD.hr", "Arena.Sport.9.rs", "Arena.tenis.rs", "ArenaSport1.svn", "ArenaSport1Premium.svn", "ArenaSport3.svn", "ArenaSport4.svn", "Arryadia.fr", "Arryadia.ma", "Assadissa.ma", "Astro.Arena.2.my", "Astro.Arena.my", "Astro.Bola.my", "Astro.Cricket.my", "Astro.Football.my", "Astro.Grandstand.my", "Astro.Premier.League.2.my", "Astro.Premier.League.3.my", "Astro.Premier.League.my", "Astro.Sports.Plus.my", "Astro.Sports.UHD.my", "Athaqafia.ma", "BBC.ALBA.HD.uk", "BBC.One.Lon.HD.uk", "BBC.One.NI.HD.uk", "BBC.Three.HD.uk", "BBC.Two.HD.uk", "BBC.Two.NI.HD.uk", "BBCScotlandHD.uk", "BTV1.HD.pt", "Band.Sports.br", "Bein.1.id", "Bein.2.id", "Bein.3.id", "Beinsports.2.tr", "Beinsports.3.tr", "Beinsports.4.tr", "Beinsports.5.tr", "Beinsports.tr", "Belarus1.by", "Belarus5.by", "BetisTV.es", "CANAL+.EXTRA.1.HD.pl", "CANAL+.EXTRA.8.HD.pl", "CANAL+.UHD.fr", "CANAL+.fr", "CANAL+FOOT.fr", "CANAL+LIVE.1.fr", "CANAL+LIVE.10.fr", "CANAL+LIVE.11.fr", "CANAL+LIVE.12.fr", "CANAL+LIVE.13.fr", "CANAL+LIVE.14.fr", "CANAL+LIVE.15.fr", "CANAL+LIVE.16.fr", "CANAL+LIVE.17.fr", "CANAL+LIVE.18.fr", "CANAL+LIVE.19.fr", "CANAL+LIVE.2.fr", "CANAL+LIVE.3.fr", "CANAL+LIVE.4.fr", "CANAL+LIVE.5.fr", "CANAL+LIVE.6.fr", "CANAL+LIVE.7.fr", "CANAL+LIVE.8.fr", "CANAL+LIVE.9.fr", "CANAL+SPORT.fr", "CANAL+SPORT360.fr", "CBS.Sports.Golazo.Network.us2.teams", "CBS.Sports.Network.HD.us2.teams", "CHSN.Chicago.Sports.Network.us2.teams", "Cablenet.Sports.1HD.cy", "Cablenet.Sports.2HD.cy", "CablenetSports.3HD.cy", "Canal.11.HD.pt", "Canal.9.dk", "Canale.5.it", "CanalplusSport2.cz", "CanalplusSport3.cz", "CanalplusSport4.cz", "CanalplusSport5.cz", "CanalplusSport6.cz", "CanalplusSport7.cz", "CanalplusSport8.cz", "CanalplusSportCZ.cz", "Channel.4.HD.uk", "Channel.5.HD.uk", "Cuatro.es", "DAZN.1.de", "DAZN.1.fr", "DAZN.1.pt", "DAZN.2.de", "DAZN.2.pt", "DAZN.3.pt", "DAZN.4.pt", "DAZN.5.pt", "DAZN1.es", "DAZN2.es", "DAZN3.es", "DAZN4.es", "DAZNF1.es", "DAZNLaLiga.2.es", "DAZNLaLiga.es", "DAZNProLeague1FR.be", "DAZNProLeague1NL.be", "DAZNProLeague2FR.be", "DAZNProLeague2NL.be", "DF1.de", "DFB.Play.de", "DR1.dk", "DR2.dk", "Das.Erste.de", "Diema.Sport.2.HD.bg", "Diema.Sport.3.HD.bg", "Diema.Sport.3.bg", "Diema.Sport.HD.bg", "Digi.4K.ro", "Digi.Sport.1.HD.ro", "Digi.Sport.2.ro", "Digi.Sport.3.HD.ro", "Digi.Sport.4.HD.ro", "E4.HD.uk", "ESPN.2.nl", "ESPN.3.nl", "ESPN.4.nl", "ESPN.Deportes.HD.us2.teams", "ESPN.HD.us2.teams", "ESPN.nl", "ESPN2.HD.us2.teams", "ESPNEWS.HD.us2.teams", "ESPNU.HD.us2.teams", "EUROSPORT.1.HD.tr", "EUROSPORT.2.TR.HD.tr", "Eleven.Sports.1.4K.pl", "Eurosport.1.F.ch", "Eurosport.1.HD.pt", "Eurosport.1.HD.sk", "Eurosport.1.de", "Eurosport.1.es", "Eurosport.1.fr", "Eurosport.1.nl", "Eurosport.2.F.ch", "Eurosport.2.HD.pt", "Eurosport.2.HD.sk", "Eurosport.2.Italia.it", "Eurosport.2.de", "Eurosport.2.es", "Eurosport.2.fr", "Eurosport.2.nl", "Eurosport.4K.ro", "Eurosport.Italia.it", "FS1.Fox.Sports.1.HD.us2.teams", "FS2.Fox.Sports.2.HD.us2.teams", "Fox.Deportes.HD.us2.teams", "Fox.Soccer.Plus.HD.us2.teams", "Fox.Sports.4K.us2", "Fox.Sports.Racing.HD.ca2", "FoxCricket.au", "FoxFooty.au", "FoxLeague.au", "FoxSports503.au", "FoxSports505.au", "FoxSports506.au", "FoxSportsMore.au", "FoxSportsNews.au", "France.2..fr", "France.3.fr", "France.4..fr", "France.5..fr", "Futbol.tj@SD", "GOLF+.ch", "Go3.Sport.1.lt", "Go3.Sport.2.lt", "Go3.Sport.3.lt", "Go3.Sport.Open.lt", "Golf.Channel.HD.us2.teams", "HABERTÜRK.tr", "HT.Spor.tr", "HTV1.HD.hr", "HTV2.HD.hr", "Hub.Premier.1.sg", "Hub.Premier.10.sg", "Hub.Premier.11.sg", "Hub.Premier.2.sg", "Hub.Premier.3.sg", "Hub.Premier.4.sg", "Hub.Premier.5.sg", "Hub.Premier.6.sg", "Hub.Premier.7.sg", "Hub.Premier.8.sg", "Hub.Premier.9.sg", "Hub.Sports.1.HD.sg", "Hub.Sports.2.HD.sg", "Hub.Sports.3.HD.sg", "Hub.Sports.4.HD.sg", "Hub.Sports.5.HD.sg", "Hub.Sports.6.HD.sg", "Hub.Sports.7.HD.sg", "Hub.Sports.8.HD.sg", "ITV.Quiz.uk", "ITV1.HD.uk", "ITV2.HD.uk", "ITV3.HD.uk", "ITV4.HD.uk", "Inter.TV.it", "Italia.1.it", "JOJ.ŠPORT.cz", "LA.UNE.be", "LA7.HD.it", "LFCTV.HD.uk", "La.1.es", "La.2.es", "La.chaine.l’Équipe.fr", "La.trois.be", "LaLiga.TV.Hypermotion.2.es", "LaLiga.TV.Hypermotion.es", "Laola1TV.at", "M+.LALIGA.TV.2.es", "M+.LALIGA.TV.3.es", "M+.LALIGA.TV.4.es", "M+.LALIGA.TV.es", "M+.Vamos.2.es", "M+.Vamos.3.es", "M+Baloncesto.es", "M+Baloncesto2.es", "M+Baloncesto3.es", "M6.fr", "MAX.Sport.1.bg", "MAX.Sport.2.bg", "MAX.Sport.3.bg", "MAX.Sport.4.bg", "MS.Sport.de", "MSG.SportsZone.us2.teams", "MSGOLF1.de", "MSGOLF2.de", "MUTV.HD.uk", "Marquee.Sports.Network.HD.us2.teams", "MaxSport1.hr", "MaxSport2.hr", "Medi1TVAfrique.ma", "Medi1TVArabic.ma", "Medi1TVMaghreb.ma", "Milan.TV.it", "Monumental.Sports.Network.HD.us2.teams", "More4.HD.uk", "Movistar.Deportes.2.es", "Movistar.Deportes.3.es", "Movistar.Golf.2.es", "Movistar.Golf.es", "Movistar.Liga.de.Campeones.10.es", "Movistar.Liga.de.Campeones.11.es", "Movistar.Liga.de.Campeones.12.es", "Movistar.Liga.de.Campeones.13.es", "Movistar.Liga.de.Campeones.2.es", "Movistar.Liga.de.Campeones.3.es", "Movistar.Liga.de.Campeones.4.es", "Movistar.Liga.de.Campeones.5.es", "Movistar.Liga.de.Campeones.6.es", "Movistar.Liga.de.Campeones.7.es", "Movistar.Liga.de.Campeones.8.es", "Movistar.Liga.de.Campeones.9.es", "Movistar.Liga.de.Campeones.es", "Movistar.Plus+.es", "NBA.TV.HD.us2.teams", "NBC.East.Stream.us2.teams", "NBC.Sports.Bay.Area.HD.us2.teams", "NBC.Sports.Boston.HD.us2.teams", "NBC.Sports.California.SAT.us2.teams", "NBC.Sports.Now.us2.teams", "NESN+.New.England.Sports.Network.Plus.us2.teams", "NPO.1.Extra.nl", "NPO.1.nl", "NPO.2.Extra.nl", "NPO.2.nl", "NPO.3.nl", "New.England.Sports.Network.HD.us2.teams", "Nova.Sport.1.cz", "Nova.Sport.2.cz", "Nova.Sport.3.cz", "Nova.Sport.4.cz", "Nova.Sport.5.cz", "Now.Sports.1.hk", "Now.Sports.2.hk", "Now.Sports.3.hk", "Now.Sports.4.hk", "Now.Sports.4K.1.hk", "Now.Sports.5.hk", "Now.Sports.6.hk", "Now.Sports.7.hk", "Now.Sports.Premier.League.3.hk", "Now.Sports.Premier.League.5.hk", "Now.Sports.Premier.League.6.hk", "Now.Sports.Premier.League.7.hk", "Now.Sports.Prime.hk", "NowSportsPremierLeague1.hk", "NowSportsPremierLeague2.hk", "NowSportsPremierLeague4.hk", "NowSportsPremierLeagueTV.hk", "OLPLAY.fr", "ORF.1.de", "ORF.SPORT.+.de", "One.Soccer.ca2", "PLUG.RTL.be", "Premier.Sports.1.HD.ie", "Premier.Sports.1.HD.uk", "Premier.Sports.2.HD.ie", "Premier.Sports.2.HD.uk", "Premiere.Clubes.br", "PrimaSport1.ro", "PrimaSport2.ro", "PrimaSport3.ro", "PrimaSport4.ro", "PrimaSport5.ro", "ProSieben.de", "QazSport.kz@SD", "RDS2.ca2", "RING.BG.bg", "RSI.LA.2.ch", "RSI.La.1.ch", "RTE.One.HD.ie", "RTE.Two.HD.ie", "RTK.1.al", "RTK.2.al", "RTK.3.al", "RTK.4.al", "RTL.9.fr", "RTL.Club.be", "RTL.TVI.be", "RTL.de", "RTLUHD.de", "RTP.1.HD.pt", "RTS.1.ch", "RTS.2.ch", "RTSH.1.al", "Rai.Gulp..5042.it", "Rai1.it", "Rai2.it", "Rai3.it", "Rai4.it", "Rai5.it", "RaiMovie.it", "RaiNews24.it", "RaiPremium.it", "RaiSport.it", "RaiStoria.it", "RaiYoyo.it", "Real.Madrid.TV.es", "RussianExtremeUltra.ru@SD", "Réseau.des.Sports.(RDS).HD.ca2", "S4C.HD.uk", "SAT.1.de", "SBSMelbourne.au", "SBSSydney.au", "SBSVicelandSydney.au", "SEC.Network.HD.us2.teams", "SK10.hr", "SK11.hr", "SK12.hr", "SK4.hr", "SK5.hr", "SK6.hr", "SK7.hr", "SK8.hr", "SK9.hr", "SKFight.sr", "SNY.SportsNet.New.York.HD.us2.teams", "SPORT.LIVE.dk", "SPORT.TV+.HD.pt", "SPORT.TV1.HD.pt", "SPORT.TV2.HD.pt", "SPORT.TV3.HD.pt", "SPORT.TV4.HD.pt", "SPORT.TV5.HD.pt", "SPORT1.de", "SRF.1.ch", "SRF.info.ch", "SRF.zwei.ch", "SSport.2.tr", "SSport.tr", "STV.HD.uk", "Servus.TV.at", "Sky.Sport..251.it", "Sky.Sport..252.it", "Sky.Sport..253.it", "Sky.Sport..254.it", "Sky.Sport..255.it", "Sky.Sport..256.it", "Sky.Sport..257.it", "Sky.Sport..258.it", "Sky.Sport.1.de", "Sky.Sport.1.nz", "Sky.Sport.10.de", "Sky.Sport.2.de", "Sky.Sport.2.nz", "Sky.Sport.24.it", "Sky.Sport.3.de", "Sky.Sport.3.nz", "Sky.Sport.4.de", "Sky.Sport.4.nz", "Sky.Sport.5.de", "Sky.Sport.5.nz", "Sky.Sport.6.de", "Sky.Sport.6.nz", "Sky.Sport.7.de", "Sky.Sport.7.nz", "Sky.Sport.8.de", "Sky.Sport.8.nz", "Sky.Sport.9.de", "Sky.Sport.9.nz", "Sky.Sport.Arena.it", "Sky.Sport.Austria.2.HD.de", "Sky.Sport.Austria.3.HD.de", "Sky.Sport.Austria.4.HD.de", "Sky.Sport.Austria.5.HD.de", "Sky.Sport.Austria.6.HD.de", "Sky.Sport.Austria.7.HD.de", "Sky.Sport.Austria.HD.de", "Sky.Sport.Bundesliga.1.de", "Sky.Sport.Bundesliga.10.de", "Sky.Sport.Bundesliga.2.de", "Sky.Sport.Bundesliga.3.de", "Sky.Sport.Bundesliga.4.de", "Sky.Sport.Bundesliga.5.de", "Sky.Sport.Bundesliga.6.de", "Sky.Sport.Bundesliga.7.de", "Sky.Sport.Bundesliga.8.de", "Sky.Sport.Bundesliga.9.de", "Sky.Sport.Bundesliga.UHD.de", "Sky.Sport.Bundesliga.de", "Sky.Sport.Calcio.it", "Sky.Sport.F1.de", "Sky.Sport.F1.it", "Sky.Sport.Golf.de", "Sky.Sport.Golf.it", "Sky.Sport.Legend.it", "Sky.Sport.Max.it", "Sky.Sport.MotoGP.it", "Sky.Sport.NBA.it", "Sky.Sport.News.de", "Sky.Sport.Premier.League.de", "Sky.Sport.Select.nz", "Sky.Sport.Tennis.de", "Sky.Sport.Tennis.it", "Sky.Sport.Uno.it", "Sky.Sports.NFL.uk", "Sky.Sports.Tennis.HD.ie", "Sky.Sports.Ultra.HD.1.uk", "Sky.Sports.Ultra.HD.2.uk", "SkySp+HD.uk", "SkySp.ActionHD.uk", "SkySp.F1.HD.uk", "SkySp.Fball.HD.uk", "SkySp.Golf.HD.uk", "SkySp.Mix.HD.uk", "SkySp.News.HD.uk", "SkySp.PL.HD.uk", "SkySp.Racing.HD.uk", "SkySpCricket.HD.uk", "SkySpMainEvHD.uk", "SkySportMix.de", "SkySportTopEvent.de", "Solocalcio.it.it", "SporTV.2.br", "SporTV.3.br", "SporTV.br", "Sport.1.al", "Sport.1.lt", "Sport.2.al", "Sport.3.al", "Sport.4.al", "Sport.5.al", "Sport.6.al", "Sport.TV.6.HD.pt", "Sport.TV.7.HD.pt", "Sport1.cz", "Sport2.HD.sk", "SportDigital1+.de", "SportKlub1.hr", "SportKlub2.hr", "SportKlub3.hr", "SportKlubGolf.hr", "SportPlusQazaqstan.kz@SD", "SportTV1.svn", "SportTV2.svn", "SportTV3.svn", "Sporting.TV.HD.pt", "Sportitalia.HD.it", "Sportklub1.svn", "Sportklub2.svn", "Sportklub3.svn", "SportsGrid.us2.teams", "Sportsman.Channel.us2.teams", "Sportsnet.(Pacific).ca2.teams", "Sportsnet.360.HD.ca2.teams", "Sportsnet.East.HD.ca2.teams", "Sportsnet.One.ca2.teams", "Sportsnet.Ontario.HD.ca2.teams", "Sportsnet.West.HD.ca2.teams", "Sportsnet.World.ca2.teams", "SuperSport.1.al", "SuperSport.2.al", "SuperSport.3.al", "SuperSport.4.al", "SuperSport.5.al", "SuperSport.7.al", "SuperTennis.HD.it", "TENNIS.za", "TF1.fr", "TFX.fr", "TIPIK.be", "TMC.fr", "TNT.HD.(Pacific).us2", "TNT.HD.us2", "TNT.Sports.1.HD.uk", "TNT.Sports.2.HD.uk", "TNT.Sports.3.HD.uk", "TNT.Sports.4.HD.uk", "TNT.Sports.5.HD.uk", "TNT.Sports.Ultimate.HD.uk", "TRT.1.tr", "TRT.2.tr", "TRT.3.SPOR.tr", "TRT.HABER.tr", "TRT.SPOR.YILDIZ.tr", "TRT.SPOR.tr", "TSN.1.ca2.teams", "TSN.2.HD.ca2.teams", "TSN.3.HD.ca2.teams", "TSN.4.HD.ca2.teams", "TSN.5.ca2.teams", "TSN1.mt", "TSN2.mt", "TSN3.mt", "TSN4.mt", "TSN5.mt", "TSN6.mt", "TSN7.mt", "TSN8.mt", "TSNTheOcho.ca", "TUDN.us2.teams", "TV.2.Sport.X.dk", "TV.2.Sport.dk", "TV.8,5.tr", "TV2Sport1.no", "TV2Sport2.no", "TV2SportPremium.no", "TV2SportPremium2.no", "TV3+.dk", "TV3.MAX.dk", "TV3.SPORT.dk", "TV3.dk", "TV4.tr", "TV8.tr", "TVA.Sports.2.HD.ca2", "TVA.Sports.HD.ca2", "TVI.HD.pt", "TVR.1.ro", "TamazightTV.ma", "Telecinco.es", "Teledeporte.es", "Telemundo.Satellite.Feed.Pacific.us2.teams", "Tennis.Channel.HD.us2.teams", "TyC.Sports.Internacional.USA.us2.teams", "TİVİBU.SPOR.1.tr", "TİVİBU.SPOR.2.tr", "TİVİBU.SPOR.3.tr", "TİVİBU.SPOR.4.tr", "U.and.alibi.HD.uk", "UHD1.de", "UNIVERSO.HD.us2.teams", "UTV.uk", "UniMas.us2.teams", "Univision.Network.HD.us2.teams", "VOOsport.World.1.be", "VOOsport.World.2.be", "VOOsport.World.3.be", "VRT.1.nl", "VRT.CANVAS.nl", "Viaplay.TV+.nl", "Viaplay.TV.nl", "Viasport+.no", "Viasport1.no", "Viasport2.no", "Viasport3.no", "Virgin.Media.One.HD.uk", "Virgin.Media.Three.uk", "Virgin.Media.Two.HD.uk", "VsportPremierLeague.no", "VsportPremierLeague1.no", "VsportPremierLeague2.no", "VsportPremierLeague3.no", "VsportPremierLeague4.no", "W-Sport.pt", "W9.fr", "Yes.Network.us2.teams", "ZDF.de", "Ziggo.Sport.1.nl", "Ziggo.Sport.2.nl", "Ziggo.Sport.3.nl", "Ziggo.Sport.4.nl", "Ziggo.Sport.5.nl", "Ziggo.Sport.6.nl", "[ATGLIVE].ATG.Live.se", "[KANAL9H].Kanal.9.HD.se", "[SPORTK].TV4.Sportkanalen.se", "[TV4FOSV].TV4.Fotboll.se", "[TV4FOSV].TV4.Hickey.se", "[TV4TESV].TV4.Tennis.se", "[VIAFOHD].V.Sport.Fotboll.HD.se", "[VIASPHD].V.Sport.1.HD.se", "[VIASPHD].V.Sport.Golf.HD.se", "[VIASPOH].V.Sport.Premium.HD.se", "[VSPOVIS].V.Sport.Vinter.se", "[VSSPXHD].V.Sport.Extra.HD.se", "[VSSPXHD].V.Sport.Premium.HD.se", "a0b7c0bc09955942866e7072266483c8.teams", "b4273871759a5631bd536d2214f175e5.teams", "bTV.Action.bg", "bTV.bg", "beIN.SPORTS.(HD).sg", "beIN.SPORTS.1.my", "beIN.SPORTS.2.(HD).sg", "beIN.SPORTS.3.(HD).sg", "beIN.SPORTS.4.(HD).sg", "beIN.SPORTS.5.(HD).sg", "beIN.Sports.USA.HD.us2", "beINSports1.au.teams", "beINSports2.au.teams", "beINSports3.au.teams", "beIN_SPORTS1_DIGITAL_Mono_AR.bein", "beIN_SPORTS1_ENGLISH_Digital_Mono_AR.bein", "beIN_SPORTS1_FRENCH_Digital_Mono_AR.bein", "beIN_SPORTS2_DIGITAL_Mono_AR.bein", "beIN_SPORTS2_ENGLISH_Digital_Mono_AR.bein", "beIN_SPORTS2_FRENCH_Digital_Mono_AR.bein", "beIN_SPORTS3_DIGITAL_Mono_AR.bein", "beIN_SPORTS4_DIGITAL_Mono_AR.bein", "beIN_SPORTS5_DIGITAL_Mono_AR.bein", "beIN_SPORTS6_DIGITAL_Mono-d-1_AR.bein", "beIN_SPORTS7_DIGITAL_Mono_AR.bein", "beIN_SPORTS_XTRA1_Digital_Mono_AR.bein", "beIN_SPORTS_XTRA2_Digital_Mono_AR.bein", "bein_SPORTS_FTA_DIGITAL_Mono_AR.bein", "beinsports1.fr", "beinsports2.fr", "beinsports3.fr", "beinsportsmax10.fr", "beinsportsmax4.fr", "beinsportsmax5.fr", "beinsportsmax6.fr", "beinsportsmax7.fr", "beinsportsmax8.fr", "beinsportsmax9.fr", "blue.Sport.1.Live.ch", "blue.Sport.2.Live.ch", "blue.Sport.3.Live.ch", "blue.Sport.5.Live.ch", "blue.Sport.D.1.ch", "blue.Sport.D.2.ch", "blue.Zoom.D.ch", "blue.Zoom.F.ch", "canalplus360.pl", "canalplusextra1.pl", "canalplusextra2.pl", "canalplusextra3.pl", "canalplusextra4.pl", "canalplusextra5.pl", "canalplusextra6.pl", "canalplusextra7.pl", "canalpluslive1.pl", "canalpluslive2.pl", "canalpluslive3.pl", "canalpluslive4.pl", "canalpluslive5.pl", "canalpluslive6.pl", "canalplusnow.pl", "canalplussport.pl", "canalplussport2.pl", "canalplussport3.pl", "canalplussport4.pl", "canalplussport5.pl", "e6f5a623c45d5757a50e602eb0591f62", "eSportsONE.de", "elevensports1.pl", "elevensports2.pl", "elevensports3.pl", "elevensports4.pl", "infosport+.ch", "laSexta.es", "logos-_beINSPORTS8_AR.bein", "logos-_beINSPORTS9_AR.bein", "morethansports.de", "no-epg-dodge-04", "novasport.bg", "polsatsport1.pl", "polsatsport2.pl", "polsatsport3.pl", "polsatsportextra1.pl", "polsatsportextra2.pl", "polsatsportextra3.pl", "polsatsportextra4.pl", "polsatsportfight.pl", "polsatsportpremium1.pl", "polsatsportpremium2.pl", "rai-4k", "sportdigitalfussball.de", "tabii.spor.tr", "tvpsport.pl", "watford", "ČT.sport.cz", "БНТ1.bg", "БНТ2.bg", "БНТ3.bg", "БНТ4.bg", "Cytavision.Sports.1HD.cy", "Cytavision.Sports.2HD.cy", "Cytavision.Sports.3HD.cy", "Cytavision.Sports.4HD.cy", "Cytavision.Sports.5HD.cy", "Cytavision.Sports.6HD.cy", "Cytavision.Sports.7HD.cy", "Cytavision.Sports.8HD.cy", "Cytavision.Sports.Premier.League.cy", "SuperSport.6.al", "Premiere2.br", "Premiere3.br", "Premiere4.br", "Premiere5.br", "Premiere6.br", "Premiere7.br", "GloboSP.br", "TV8,5.tr", "Klan.al", "TRINGSPORT1.al", "TRINGSPORT2.al", "TRINGSPORT3.al", "TRINGSPORT4.al", "TRINGSPORT5.al", "TRINGSPORTNEWS.al", "TV5.Monde.fr", "beIN.Sports.En.Español.HD.us2", "beIN.Sports.XTRA.us2", "beIN.Sports.XTRA.Enye.us2", "beIN.Sports.3.USA.us2", "beIN.Sports.4.USA.us2", "beIN.Sports.5.USA.us2", "beIN.Sports.6.USA.us2", "beIN.Sports.7.USA.us2", "beIN.Sports.8.USA.us2", "Premier.Sports.HD.ph", "Premier.Sports.2.ph", "PREMIERTENNIS.ph", "Flow.Sports.jm", "TVJ.Sports.jm", "SPOTV.sg", "SPOTV2.sg", "RPTV.HD.ph", "One.Sports.HD.ph", "One.Sports+.ph", "NCAA.NXT.ph", "NBA.TV.Philippines.ph", "SonySportsTEN1.in", "SonySportsTEN2.in", "SonySportsTEN3.in", "SonySportsTEN4.in", "SONYSPORTSTEN5.in", "StarSports1.in", "StarSports2.in", "StarSportsSelect1.in", "StarSportsSelect2.in", "LaLiga.TV.Hypermotion.3.es", "Movistar.Deportes.es", "Movistar.Deportes.4.es", "Movistar.Deportes.5.es", "Movistar.Deportes.6.es", "Movistar.Liga.de.Campeones.14.es", "Movistar.Liga.de.Campeones.15.es", "Movistar.Liga.de.Campeones.16.es", "Movistar.Liga.de.Campeones.17.es", "Movistar.Liga.de.Campeones.18.es", "Movistar.Liga.de.Campeones.19.es", "Birmingham.City.club", "Blackburn.Rovers.club", "Bolton.Wanderers.club", "Bristol.City.club", "Burnley.club", "Cardiff.City.club", "Charlton.Athletic.club", "Derby.County.club", "Lincoln.City.club", "Middlesbrough.club", "Millwall.club", "Norwich.City.club", "Portsmouth.club", "Preston.North.End.club", "Queens.Park.Rangers.club", "Sheffield.United.club", "Southampton.club", "Stoke.City.club", "Swansea.City.club", "Watford.club", "West.Bromwich.Albion.club", "West.Ham.United.club", "Wolverhampton.Wanderers.club", "Wrexham.club", "St.Mirren.club", "St.Johnstone.club", "Rangers.club", "Motherwell.club", "Kilmarnock.club", "Hibernian.club", "Heart.of.Midlothian.club", "Falkirk.club", "Dundee.United.club", "Dundee.club", "Celtic.club", "Aberdeen.club"]);
+const IDS = new Set(["#Vamos.es", "15dfb8d87e3ee7ebe4d4476d1d19eaae.teams", "20.it", "360.tr", "430106", "445700", "465006", "480054", "480057", "4k_DIGITAL_Mono_AR.bein", "4seven.uk", "8e0bb4b7ca7c5ea1af52427462297f38", "9e545e4543ef52bda9d68842fb583f19", ":ŠPORT.HD.sk", "A.HABER.tr", "A.SPOR.tr", "A2.tr", "ACC.Digital.Network.us2.teams", "ACC.Network.us2.teams", "ATV.tr", "AflamTV.ma", "AlAoula.ma", "AlMaghribia.ma", "Alkass_10_AR.bein", "Alkass_1_AR.bein", "Alkass_2_AR.bein", "Alkass_3_AR.bein", "Alkass_4_AR.bein", "Alkass_5_AR.bein", "Alkass_6_AR.bein", "Alkass_7_AR.bein", "Alkass_8_AR.bein", "Alkass_9_AR.bein", "Altitude.Sports.us2.teams", "Antena.3.es", "Arena.Adrenalin.rs", "Arena.Esport.HD.(RS).rs", "Arena.Fight.HD.(RS).rs", "Arena.PREMIUM.1.rs", "Arena.PREMIUM.2.rs", "Arena.PREMIUM.3.rs", "Arena.PREMIUM.4.rs", "Arena.PREMIUM.5.rs", "Arena.Sport.1.HD.hr", "Arena.Sport.1.rs", "Arena.Sport.10.HD.hr", "Arena.Sport.10.rs", "Arena.Sport.1x2..rs", "Arena.Sport.2.HD.hr", "Arena.Sport.2.rs", "Arena.Sport.3.HD.hr", "Arena.Sport.3.rs", "Arena.Sport.4.HD.hr", "Arena.Sport.4.rs", "Arena.Sport.5.HD.hr", "Arena.Sport.5.rs", "Arena.Sport.6.HD.hr", "Arena.Sport.6.rs", "Arena.Sport.7.HD.hr", "Arena.Sport.7.rs", "Arena.Sport.8.HD.hr", "Arena.Sport.8.rs", "Arena.Sport.9.HD.hr", "Arena.Sport.9.rs", "Arena.tenis.rs", "ArenaSport1.svn", "ArenaSport1Premium.svn", "ArenaSport3.svn", "ArenaSport4.svn", "Arryadia.fr", "Arryadia.ma", "Assadissa.ma", "Astro.Arena.2.my", "Astro.Arena.my", "Astro.Bola.my", "Astro.Cricket.my", "Astro.Football.my", "Astro.Grandstand.my", "Astro.Premier.League.2.my", "Astro.Premier.League.3.my", "Astro.Premier.League.my", "Astro.Sports.Plus.my", "Astro.Sports.UHD.my", "Athaqafia.ma", "BBC.ALBA.HD.uk", "BBC.One.Lon.HD.uk", "BBC.One.NI.HD.uk", "BBC.Three.HD.uk", "BBC.Two.HD.uk", "BBC.Two.NI.HD.uk", "BBCScotlandHD.uk", "BTV1.HD.pt", "Band.Sports.br", "Bein.1.id", "Bein.2.id", "Bein.3.id", "Beinsports.2.tr", "Beinsports.3.tr", "Beinsports.4.tr", "Beinsports.5.tr", "Beinsports.tr", "Belarus1.by", "Belarus5.by", "BetisTV.es", "CANAL+.EXTRA.1.HD.pl", "CANAL+.EXTRA.8.HD.pl", "CANAL+.UHD.fr", "CANAL+.fr", "CANAL+FOOT.fr", "CANAL+LIVE.1.fr", "CANAL+LIVE.10.fr", "CANAL+LIVE.11.fr", "CANAL+LIVE.12.fr", "CANAL+LIVE.13.fr", "CANAL+LIVE.14.fr", "CANAL+LIVE.15.fr", "CANAL+LIVE.16.fr", "CANAL+LIVE.17.fr", "CANAL+LIVE.18.fr", "CANAL+LIVE.19.fr", "CANAL+LIVE.2.fr", "CANAL+LIVE.3.fr", "CANAL+LIVE.4.fr", "CANAL+LIVE.5.fr", "CANAL+LIVE.6.fr", "CANAL+LIVE.7.fr", "CANAL+LIVE.8.fr", "CANAL+LIVE.9.fr", "CANAL+SPORT.fr", "CANAL+SPORT360.fr", "CBS.Sports.Golazo.Network.us2.teams", "CBS.Sports.Network.HD.us2.teams", "CHSN.Chicago.Sports.Network.us2.teams", "Cablenet.Sports.1HD.cy", "Cablenet.Sports.2HD.cy", "CablenetSports.3HD.cy", "Canal.11.HD.pt", "Canal.9.dk", "Canale.5.it", "CanalplusSport2.cz", "CanalplusSport3.cz", "CanalplusSport4.cz", "CanalplusSport5.cz", "CanalplusSport6.cz", "CanalplusSport7.cz", "CanalplusSport8.cz", "CanalplusSportCZ.cz", "Channel.4.HD.uk", "Channel.5.HD.uk", "Cuatro.es", "DAZN.1.de", "DAZN.1.fr", "DAZN.1.pt", "DAZN.2.de", "DAZN.2.pt", "DAZN.3.pt", "DAZN.4.pt", "DAZN.5.pt", "DAZN1.es", "DAZN2.es", "DAZN3.es", "DAZN4.es", "DAZNF1.es", "DAZNLaLiga.2.es", "DAZNLaLiga.es", "DAZNProLeague1FR.be", "DAZNProLeague1NL.be", "DAZNProLeague2FR.be", "DAZNProLeague2NL.be", "DF1.de", "DFB.Play.de", "DR1.dk", "DR2.dk", "Das.Erste.de", "Diema.Sport.2.HD.bg", "Diema.Sport.3.HD.bg", "Diema.Sport.3.bg", "Diema.Sport.HD.bg", "Digi.4K.ro", "Digi.Sport.1.HD.ro", "Digi.Sport.2.ro", "Digi.Sport.3.HD.ro", "Digi.Sport.4.HD.ro", "E4.HD.uk", "ESPN.2.nl", "ESPN.3.nl", "ESPN.4.nl", "ESPN.Deportes.HD.us2.teams", "ESPN.HD.us2.teams", "ESPN.nl", "ESPN2.HD.us2.teams", "ESPNEWS.HD.us2.teams", "ESPNU.HD.us2.teams", "EUROSPORT.1.HD.tr", "EUROSPORT.2.TR.HD.tr", "Eleven.Sports.1.4K.pl", "Eurosport.1.F.ch", "Eurosport.1.HD.pt", "Eurosport.1.HD.sk", "Eurosport.1.de", "Eurosport.1.es", "Eurosport.1.fr", "Eurosport.1.nl", "Eurosport.2.F.ch", "Eurosport.2.HD.pt", "Eurosport.2.HD.sk", "Eurosport.2.Italia.it", "Eurosport.2.de", "Eurosport.2.es", "Eurosport.2.fr", "Eurosport.2.nl", "Eurosport.4K.ro", "Eurosport.Italia.it", "FS1.Fox.Sports.1.HD.us2.teams", "FS2.Fox.Sports.2.HD.us2.teams", "Fox.Deportes.HD.us2.teams", "Fox.Soccer.Plus.HD.us2.teams", "Fox.Sports.4K.us2", "Fox.Sports.Racing.HD.ca2", "FoxCricket.au", "FoxFooty.au", "FoxLeague.au", "FoxSports503.au", "FoxSports505.au", "FoxSports506.au", "FoxSportsMore.au", "FoxSportsNews.au", "France.2..fr", "France.3.fr", "France.4..fr", "France.5..fr", "Futbol.tj@SD", "GOLF+.ch", "Go3.Sport.1.lt", "Go3.Sport.2.lt", "Go3.Sport.3.lt", "Go3.Sport.Open.lt", "Golf.Channel.HD.us2.teams", "HABERTÜRK.tr", "HT.Spor.tr", "HTV1.HD.hr", "HTV2.HD.hr", "Hub.Premier.1.sg", "Hub.Premier.10.sg", "Hub.Premier.11.sg", "Hub.Premier.2.sg", "Hub.Premier.3.sg", "Hub.Premier.4.sg", "Hub.Premier.5.sg", "Hub.Premier.6.sg", "Hub.Premier.7.sg", "Hub.Premier.8.sg", "Hub.Premier.9.sg", "Hub.Sports.1.HD.sg", "Hub.Sports.2.HD.sg", "Hub.Sports.3.HD.sg", "Hub.Sports.4.HD.sg", "Hub.Sports.5.HD.sg", "Hub.Sports.6.HD.sg", "Hub.Sports.7.HD.sg", "Hub.Sports.8.HD.sg", "ITV.Quiz.uk", "ITV1.HD.uk", "ITV2.HD.uk", "ITV3.HD.uk", "ITV4.HD.uk", "Inter.TV.it", "Italia.1.it", "JOJ.ŠPORT.cz", "LA.UNE.be", "LA7.HD.it", "LFCTV.HD.uk", "La.1.es", "La.2.es", "La.chaine.l’Équipe.fr", "La.trois.be", "LaLiga.TV.Hypermotion.2.es", "LaLiga.TV.Hypermotion.es", "Laola1TV.at", "M+.LALIGA.TV.2.es", "M+.LALIGA.TV.3.es", "M+.LALIGA.TV.4.es", "M+.LALIGA.TV.es", "M+.Vamos.2.es", "M+.Vamos.3.es", "M+Baloncesto.es", "M+Baloncesto2.es", "M+Baloncesto3.es", "M6.fr", "MAX.Sport.1.bg", "MAX.Sport.2.bg", "MAX.Sport.3.bg", "MAX.Sport.4.bg", "MS.Sport.de", "MSG.SportsZone.us2.teams", "MSGOLF1.de", "MSGOLF2.de", "MUTV.HD.uk", "Marquee.Sports.Network.HD.us2.teams", "MaxSport1.hr", "MaxSport2.hr", "Medi1TVAfrique.ma", "Medi1TVArabic.ma", "Medi1TVMaghreb.ma", "Milan.TV.it", "Monumental.Sports.Network.HD.us2.teams", "More4.HD.uk", "Movistar.Deportes.2.es", "Movistar.Deportes.3.es", "Movistar.Golf.2.es", "Movistar.Golf.es", "Movistar.Liga.de.Campeones.10.es", "Movistar.Liga.de.Campeones.11.es", "Movistar.Liga.de.Campeones.12.es", "Movistar.Liga.de.Campeones.13.es", "Movistar.Liga.de.Campeones.2.es", "Movistar.Liga.de.Campeones.3.es", "Movistar.Liga.de.Campeones.4.es", "Movistar.Liga.de.Campeones.5.es", "Movistar.Liga.de.Campeones.6.es", "Movistar.Liga.de.Campeones.7.es", "Movistar.Liga.de.Campeones.8.es", "Movistar.Liga.de.Campeones.9.es", "Movistar.Liga.de.Campeones.es", "Movistar.Plus+.es", "NBA.TV.HD.us2.teams", "NBC.East.Stream.us2.teams", "NBC.Sports.Bay.Area.HD.us2.teams", "NBC.Sports.Boston.HD.us2.teams", "NBC.Sports.California.SAT.us2.teams", "NBC.Sports.Now.us2.teams", "NESN+.New.England.Sports.Network.Plus.us2.teams", "NPO.1.Extra.nl", "NPO.1.nl", "NPO.2.Extra.nl", "NPO.2.nl", "NPO.3.nl", "New.England.Sports.Network.HD.us2.teams", "Nova.Sport.1.cz", "Nova.Sport.2.cz", "Nova.Sport.3.cz", "Nova.Sport.4.cz", "Nova.Sport.5.cz", "Now.Sports.1.hk", "Now.Sports.2.hk", "Now.Sports.3.hk", "Now.Sports.4.hk", "Now.Sports.4K.1.hk", "Now.Sports.5.hk", "Now.Sports.6.hk", "Now.Sports.7.hk", "Now.Sports.Premier.League.3.hk", "Now.Sports.Premier.League.5.hk", "Now.Sports.Premier.League.6.hk", "Now.Sports.Premier.League.7.hk", "Now.Sports.Prime.hk", "NowSportsPremierLeague1.hk", "NowSportsPremierLeague2.hk", "NowSportsPremierLeague4.hk", "NowSportsPremierLeagueTV.hk", "OLPLAY.fr", "ORF.1.de", "ORF.SPORT.+.de", "One.Soccer.ca2", "PLUG.RTL.be", "Premier.Sports.1.HD.ie", "Premier.Sports.1.HD.uk", "Premier.Sports.2.HD.ie", "Premier.Sports.2.HD.uk", "Premiere.Clubes.br", "PrimaSport1.ro", "PrimaSport2.ro", "PrimaSport3.ro", "PrimaSport4.ro", "PrimaSport5.ro", "ProSieben.de", "QazSport.kz@SD", "RDS2.ca2", "RING.BG.bg", "RSI.LA.2.ch", "RSI.La.1.ch", "RTE.One.HD.ie", "RTE.Two.HD.ie", "RTK.1.al", "RTK.2.al", "RTK.3.al", "RTK.4.al", "RTL.9.fr", "RTL.Club.be", "RTL.TVI.be", "RTL.de", "RTLUHD.de", "RTP.1.HD.pt", "RTS.1.ch", "RTS.2.ch", "RTSH.1.al", "Rai.Gulp..5042.it", "Rai1.it", "Rai2.it", "Rai3.it", "Rai4.it", "Rai5.it", "RaiMovie.it", "RaiNews24.it", "RaiPremium.it", "RaiSport.it", "RaiStoria.it", "RaiYoyo.it", "Real.Madrid.TV.es", "RussianExtremeUltra.ru@SD", "Réseau.des.Sports.(RDS).HD.ca2", "S4C.HD.uk", "SAT.1.de", "SBSMelbourne.au", "SBSSydney.au", "SBSVicelandSydney.au", "SEC.Network.HD.us2.teams", "SK10.hr", "SK11.hr", "SK12.hr", "SK4.hr", "SK5.hr", "SK6.hr", "SK7.hr", "SK8.hr", "SK9.hr", "SKFight.sr", "SNY.SportsNet.New.York.HD.us2.teams", "SPORT.LIVE.dk", "SPORT.TV+.HD.pt", "SPORT.TV1.HD.pt", "SPORT.TV2.HD.pt", "SPORT.TV3.HD.pt", "SPORT.TV4.HD.pt", "SPORT.TV5.HD.pt", "SPORT1.de", "SRF.1.ch", "SRF.info.ch", "SRF.zwei.ch", "SSport.2.tr", "SSport.tr", "STV.HD.uk", "Servus.TV.at", "Sky.Sport..251.it", "Sky.Sport..252.it", "Sky.Sport..253.it", "Sky.Sport..254.it", "Sky.Sport..255.it", "Sky.Sport..256.it", "Sky.Sport..257.it", "Sky.Sport..258.it", "Sky.Sport.1.de", "Sky.Sport.1.nz", "Sky.Sport.10.de", "Sky.Sport.2.de", "Sky.Sport.2.nz", "Sky.Sport.24.it", "Sky.Sport.3.de", "Sky.Sport.3.nz", "Sky.Sport.4.de", "Sky.Sport.4.nz", "Sky.Sport.5.de", "Sky.Sport.5.nz", "Sky.Sport.6.de", "Sky.Sport.6.nz", "Sky.Sport.7.de", "Sky.Sport.7.nz", "Sky.Sport.8.de", "Sky.Sport.8.nz", "Sky.Sport.9.de", "Sky.Sport.9.nz", "Sky.Sport.Arena.it", "Sky.Sport.Austria.2.HD.de", "Sky.Sport.Austria.3.HD.de", "Sky.Sport.Austria.4.HD.de", "Sky.Sport.Austria.5.HD.de", "Sky.Sport.Austria.6.HD.de", "Sky.Sport.Austria.7.HD.de", "Sky.Sport.Austria.HD.de", "Sky.Sport.Bundesliga.1.de", "Sky.Sport.Bundesliga.10.de", "Sky.Sport.Bundesliga.2.de", "Sky.Sport.Bundesliga.3.de", "Sky.Sport.Bundesliga.4.de", "Sky.Sport.Bundesliga.5.de", "Sky.Sport.Bundesliga.6.de", "Sky.Sport.Bundesliga.7.de", "Sky.Sport.Bundesliga.8.de", "Sky.Sport.Bundesliga.9.de", "Sky.Sport.Bundesliga.UHD.de", "Sky.Sport.Bundesliga.de", "Sky.Sport.Calcio.it", "Sky.Sport.F1.de", "Sky.Sport.F1.it", "Sky.Sport.Golf.de", "Sky.Sport.Golf.it", "Sky.Sport.Legend.it", "Sky.Sport.Max.it", "Sky.Sport.MotoGP.it", "Sky.Sport.NBA.it", "Sky.Sport.News.de", "Sky.Sport.Premier.League.de", "Sky.Sport.Select.nz", "Sky.Sport.Tennis.de", "Sky.Sport.Tennis.it", "Sky.Sport.Uno.it", "Sky.Sports.NFL.uk", "Sky.Sports.Tennis.HD.ie", "Sky.Sports.Ultra.HD.1.uk", "Sky.Sports.Ultra.HD.2.uk", "SkySp+HD.uk", "SkySp.ActionHD.uk", "SkySp.F1.HD.uk", "SkySp.Fball.HD.uk", "SkySp.Golf.HD.uk", "SkySp.Mix.HD.uk", "SkySp.News.HD.uk", "SkySp.PL.HD.uk", "SkySp.Racing.HD.uk", "SkySpCricket.HD.uk", "SkySpMainEvHD.uk", "SkySportMix.de", "SkySportTopEvent.de", "Solocalcio.it.it", "SporTV.2.br", "SporTV.3.br", "SporTV.br", "Sport.1.al", "Sport.1.lt", "Sport.2.al", "Sport.3.al", "Sport.4.al", "Sport.5.al", "Sport.6.al", "Sport.TV.6.HD.pt", "Sport.TV.7.HD.pt", "Sport1.cz", "Sport2.HD.sk", "SportDigital1+.de", "SportKlub1.hr", "SportKlub2.hr", "SportKlub3.hr", "SportKlubGolf.hr", "SportPlusQazaqstan.kz@SD", "SportTV1.svn", "SportTV2.svn", "SportTV3.svn", "Sporting.TV.HD.pt", "Sportitalia.HD.it", "Sportklub1.svn", "Sportklub2.svn", "Sportklub3.svn", "SportsGrid.us2.teams", "Sportsman.Channel.us2.teams", "Sportsnet.(Pacific).ca2.teams", "Sportsnet.360.HD.ca2.teams", "Sportsnet.East.HD.ca2.teams", "Sportsnet.One.ca2.teams", "Sportsnet.Ontario.HD.ca2.teams", "Sportsnet.West.HD.ca2.teams", "Sportsnet.World.ca2.teams", "SuperSport.1.al", "SuperSport.2.al", "SuperSport.3.al", "SuperSport.4.al", "SuperSport.5.al", "SuperSport.7.al", "SuperTennis.HD.it", "TENNIS.za", "TF1.fr", "TFX.fr", "TIPIK.be", "TMC.fr", "TNT.HD.(Pacific).us2", "TNT.HD.us2", "TNT.Sports.1.HD.uk", "TNT.Sports.2.HD.uk", "TNT.Sports.3.HD.uk", "TNT.Sports.4.HD.uk", "TNT.Sports.5.HD.uk", "TNT.Sports.Ultimate.HD.uk", "TRT.1.tr", "TRT.2.tr", "TRT.3.SPOR.tr", "TRT.HABER.tr", "TRT.SPOR.YILDIZ.tr", "TRT.SPOR.tr", "TSN.1.ca2.teams", "TSN.2.HD.ca2.teams", "TSN.3.HD.ca2.teams", "TSN.4.HD.ca2.teams", "TSN.5.ca2.teams", "TSN1.mt", "TSN2.mt", "TSN3.mt", "TSN4.mt", "TSN5.mt", "TSN6.mt", "TSN7.mt", "TSN8.mt", "TSNTheOcho.ca", "TUDN.us2.teams", "TV.2.Sport.X.dk", "TV.2.Sport.dk", "TV.8,5.tr", "TV2Sport1.no", "TV2Sport2.no", "TV2SportPremium.no", "TV2SportPremium2.no", "TV3+.dk", "TV3.MAX.dk", "TV3.SPORT.dk", "TV3.dk", "TV4.tr", "TV8.tr", "TVA.Sports.2.HD.ca2", "TVA.Sports.HD.ca2", "TVI.HD.pt", "TVR.1.ro", "TamazightTV.ma", "Telecinco.es", "Teledeporte.es", "Telemundo.Satellite.Feed.Pacific.us2.teams", "Tennis.Channel.HD.us2.teams", "TyC.Sports.Internacional.USA.us2.teams", "TİVİBU.SPOR.1.tr", "TİVİBU.SPOR.2.tr", "TİVİBU.SPOR.3.tr", "TİVİBU.SPOR.4.tr", "U.and.alibi.HD.uk", "UHD1.de", "UNIVERSO.HD.us2.teams", "UTV.uk", "UniMas.us2.teams", "Univision.Network.HD.us2.teams", "VOOsport.World.1.be", "VOOsport.World.2.be", "VOOsport.World.3.be", "VRT.1.nl", "VRT.CANVAS.nl", "Viaplay.TV+.nl", "Viaplay.TV.nl", "Viasport+.no", "Viasport1.no", "Viasport2.no", "Viasport3.no", "Virgin.Media.One.HD.uk", "Virgin.Media.Three.uk", "Virgin.Media.Two.HD.uk", "VsportPremierLeague.no", "VsportPremierLeague1.no", "VsportPremierLeague2.no", "VsportPremierLeague3.no", "VsportPremierLeague4.no", "W-Sport.pt", "W9.fr", "Yes.Network.us2.teams", "ZDF.de", "Ziggo.Sport.1.nl", "Ziggo.Sport.2.nl", "Ziggo.Sport.3.nl", "Ziggo.Sport.4.nl", "Ziggo.Sport.5.nl", "Ziggo.Sport.6.nl", "[ATGLIVE].ATG.Live.se", "[KANAL9H].Kanal.9.HD.se", "[SPORTK].TV4.Sportkanalen.se", "[TV4FOSV].TV4.Fotboll.se", "[TV4FOSV].TV4.Hickey.se", "[TV4TESV].TV4.Tennis.se", "[VIAFOHD].V.Sport.Fotboll.HD.se", "[VIASPHD].V.Sport.1.HD.se", "[VIASPHD].V.Sport.Golf.HD.se", "[VIASPOH].V.Sport.Premium.HD.se", "[VSPOVIS].V.Sport.Vinter.se", "[VSSPXHD].V.Sport.Extra.HD.se", "[VSSPXHD].V.Sport.Premium.HD.se", "a0b7c0bc09955942866e7072266483c8.teams", "b4273871759a5631bd536d2214f175e5.teams", "bTV.Action.bg", "bTV.bg", "beIN.SPORTS.(HD).sg", "beIN.SPORTS.1.my", "beIN.SPORTS.2.(HD).sg", "beIN.SPORTS.3.(HD).sg", "beIN.SPORTS.4.(HD).sg", "beIN.SPORTS.5.(HD).sg", "beIN.Sports.USA.HD.us2", "beINSports1.au.teams", "beINSports2.au.teams", "beINSports3.au.teams", "beIN_SPORTS1_DIGITAL_Mono_AR.bein", "beIN_SPORTS1_ENGLISH_Digital_Mono_AR.bein", "beIN_SPORTS1_FRENCH_Digital_Mono_AR.bein", "beIN_SPORTS2_DIGITAL_Mono_AR.bein", "beIN_SPORTS2_ENGLISH_Digital_Mono_AR.bein", "beIN_SPORTS2_FRENCH_Digital_Mono_AR.bein", "beIN_SPORTS3_DIGITAL_Mono_AR.bein", "beIN_SPORTS4_DIGITAL_Mono_AR.bein", "beIN_SPORTS5_DIGITAL_Mono_AR.bein", "beIN_SPORTS6_DIGITAL_Mono-d-1_AR.bein", "beIN_SPORTS7_DIGITAL_Mono_AR.bein", "beIN_SPORTS_XTRA1_Digital_Mono_AR.bein", "beIN_SPORTS_XTRA2_Digital_Mono_AR.bein", "bein_SPORTS_FTA_DIGITAL_Mono_AR.bein", "beinsports1.fr", "beinsports2.fr", "beinsports3.fr", "beinsportsmax10.fr", "beinsportsmax4.fr", "beinsportsmax5.fr", "beinsportsmax6.fr", "beinsportsmax7.fr", "beinsportsmax8.fr", "beinsportsmax9.fr", "blue.Sport.1.Live.ch", "blue.Sport.2.Live.ch", "blue.Sport.3.Live.ch", "blue.Sport.5.Live.ch", "blue.Sport.D.1.ch", "blue.Sport.D.2.ch", "blue.Zoom.D.ch", "blue.Zoom.F.ch", "canalplus360.pl", "canalplusextra1.pl", "canalplusextra2.pl", "canalplusextra3.pl", "canalplusextra4.pl", "canalplusextra5.pl", "canalplusextra6.pl", "canalplusextra7.pl", "canalpluslive1.pl", "canalpluslive2.pl", "canalpluslive3.pl", "canalpluslive4.pl", "canalpluslive5.pl", "canalpluslive6.pl", "canalplusnow.pl", "canalplussport.pl", "canalplussport2.pl", "canalplussport3.pl", "canalplussport4.pl", "canalplussport5.pl", "e6f5a623c45d5757a50e602eb0591f62", "eSportsONE.de", "elevensports1.pl", "elevensports2.pl", "elevensports3.pl", "elevensports4.pl", "infosport+.ch", "laSexta.es", "logos-_beINSPORTS8_AR.bein", "logos-_beINSPORTS9_AR.bein", "morethansports.de", "no-epg-dodge-04", "novasport.bg", "polsatsport1.pl", "polsatsport2.pl", "polsatsport3.pl", "polsatsportextra1.pl", "polsatsportextra2.pl", "polsatsportextra3.pl", "polsatsportextra4.pl", "polsatsportfight.pl", "polsatsportpremium1.pl", "polsatsportpremium2.pl", "rai-4k", "sportdigitalfussball.de", "tabii.spor.tr", "tvpsport.pl", "watford", "ČT.sport.cz", "БНТ1.bg", "БНТ2.bg", "БНТ3.bg", "БНТ4.bg", "Cytavision.Sports.1HD.cy", "Cytavision.Sports.2HD.cy", "Cytavision.Sports.3HD.cy", "Cytavision.Sports.4HD.cy", "Cytavision.Sports.5HD.cy", "Cytavision.Sports.6HD.cy", "Cytavision.Sports.7HD.cy", "Cytavision.Sports.8HD.cy", "Cytavision.Sports.Premier.League.cy", "SuperSport.6.al", "Premiere2.br", "Premiere3.br", "Premiere4.br", "Premiere5.br", "Premiere6.br", "Premiere7.br", "GloboSP.br", "TV8,5.tr", "Klan.al", "TRINGSPORT1.al", "TRINGSPORT2.al", "TRINGSPORT3.al", "TRINGSPORT4.al", "TRINGSPORT5.al", "TRINGSPORTNEWS.al", "TV5.Monde.fr", "beIN.Sports.En.Español.HD.us2", "beIN.Sports.XTRA.us2", "beIN.Sports.XTRA.Enye.us2", "beIN.Sports.3.USA.us2", "beIN.Sports.4.USA.us2", "beIN.Sports.5.USA.us2", "beIN.Sports.6.USA.us2", "beIN.Sports.7.USA.us2", "beIN.Sports.8.USA.us2", "Premier.Sports.HD.ph", "Premier.Sports.2.ph", "PREMIERTENNIS.ph", "Flow.Sports.jm", "TVJ.Sports.jm", "SPOTV.sg", "SPOTV2.sg", "RPTV.HD.ph", "One.Sports.HD.ph", "One.Sports+.ph", "NCAA.NXT.ph", "NBA.TV.Philippines.ph", "SonySportsTEN1.in", "SonySportsTEN2.in", "SonySportsTEN3.in", "SonySportsTEN4.in", "SONYSPORTSTEN5.in", "StarSports1.in", "StarSports2.in", "StarSportsSelect1.in", "StarSportsSelect2.in", "LaLiga.TV.Hypermotion.3.es", "Movistar.Deportes.es", "Movistar.Deportes.4.es", "Movistar.Deportes.5.es", "Movistar.Deportes.6.es", "Movistar.Liga.de.Campeones.14.es", "Movistar.Liga.de.Campeones.15.es", "Movistar.Liga.de.Campeones.16.es", "Movistar.Liga.de.Campeones.17.es", "Movistar.Liga.de.Campeones.18.es", "Movistar.Liga.de.Campeones.19.es", "Birmingham.City.club", "Blackburn.Rovers.club", "Bolton.Wanderers.club", "Bristol.City.club", "Burnley.club", "Cardiff.City.club", "Charlton.Athletic.club", "Derby.County.club", "Lincoln.City.club", "Middlesbrough.club", "Millwall.club", "Norwich.City.club", "Portsmouth.club", "Preston.North.End.club", "Queens.Park.Rangers.club", "Sheffield.United.club", "Southampton.club", "Stoke.City.club", "Swansea.City.club", "Watford.club", "West.Bromwich.Albion.club", "West.Ham.United.club", "Wolverhampton.Wanderers.club", "Wrexham.club", "St.Mirren.club", "St.Johnstone.club", "Rangers.club", "Motherwell.club", "Kilmarnock.club", "Hibernian.club", "Heart.of.Midlothian.club", "Falkirk.club", "Dundee.United.club", "Dundee.club", "Celtic.club", "Aberdeen.club", "Arena.PREMIUM.1.ba", "Arena.PREMIUM.2.ba", "Arena.PREMIUM.3.ba", "Arena.PREMIUM.4.ba", "Arena.PREMIUM.5.ba", "Arena.Sport.1.ba", "Arena.Sport.2.ba", "Arena.Sport.3.ba", "Arena.Sport.4.ba", "Arena.Sport.5.ba", "Arena.Sport.6.ba", "Arena.Sport.7.ba", "ArenaSport2.svn", "Astro.Bola.2.my", "Astro.Premier.League.4.my", "Astro.Premier.League.5.my", "Now.Sports.Premier.League.8.hk", "Now.Sports.Premier.League.9.hk", "NowSports2.hk", "NowSports3.hk", "beIN_SPORTS_XTRA3_Digital_Mono_AR.bein", "beIN_SPORTS_XTRA4_Digital_Mono_AR.bein", "beIN_SPORTS_XTRA5_Digital_Mono_AR.bein", "beIN_SPORTS_XTRA6_Digital_Mono_AR.bein", "beIN_SPORTS_XTRA7_Digital_Mono_AR.bein", "beIN_SPORTS_XTRA8_Digital_Mono_AR.bein", "beIN_SPORTS_XTRA9_Digital_Mono_AR.bein", "beIN_SPORTS_MAX1_Digital_Mono_AR.bein", "beIN_SPORTS_MAX2_Digital_Mono_AR.bein", "beIN_SPORTS_MAX3_Digital_Mono_AR.bein", "beIN_SPORTS_MAX4_Digital_Mono_AR.bein", "beIN_SPORTS_MAX5_Digital_Mono_AR.bein", "beIN_SPORTS_MAX6_Digital_Mono_AR.bein", "beIN_SPORTS_AFC_Digital_Mono_AR.bein", "beIN_SPORTS1_AFC_Digital_Mono_AR.bein", "beIN_SPORTS2_AFC_Digital_Mono_AR.bein", "beIN_SPORTS3_AFC_Digital_Mono_AR.bein", "beIN_SPORTS4_AFC_Digital_Mono_AR.bein", "beIN_SPORTS5_AFC_Digital_Mono_AR.bein", "beIN_SPORTS6_AFC_Digital_Mono_AR.bein", "beIN_SPORTS_NEWS_Digital_Mono_AR.bein", "beIN_SPORTS_NBA_Digital_Mono_AR.bein", "beIN_SPORTS_4K_HDR_Digital_Mono_AR.bein"]);
 
-const SOURCES = [["dummy-clubs", "official:dummy-clubs"], ["official-bein-france", "official:bein-france"], ["official-movistar", "official:movistar"], ["official-spotv-id", "official:spotv-id"], ["official-bein-usa", "official:bein-usa"], ["official-cbs", "official:cbs"], ["official-premier-ph", "official:premier-ph"], ["teams-usa", "https://teams-usa.kamaldinhou.workers.dev/"], ["teams-ca-au", "https://teams-ca-au.kamaldinhou.workers.dev/"], ["morocco-epg", "https://morocco-epg.kamaldinhou.workers.dev/"], ["alkass-epg", "https://alkass-epg.kamaldinhou.workers.dev/"], ["epg.pw-480057", "https://epg.pw/api/epg.xml?channel_id=480057"], ["epg.pw-480054", "https://epg.pw/api/epg.xml?channel_id=480054"], ["free-epg-de", "https://www.free-epg.de/api/epg/de.xml.gz"], ["free-epg-at", "https://www.free-epg.de/api/epg/at.xml.gz"], ["free-epg-es", "https://www.free-epg.de/api/epg/es.xml.gz"], ["free-epg-fr", "https://www.free-epg.de/api/epg/fr.xml.gz"], ["free-epg-be", "https://www.free-epg.de/api/epg/be.xml.gz"], ["free-epg-ro", "https://www.free-epg.de/api/epg/ro.xml.gz"], ["free-epg-no", "https://www.free-epg.de/api/epg/no.xml.gz"], ["free-epg-hk", "https://www.free-epg.de/api/epg/hk.xml.gz"], ["free-epg-sg", "https://www.free-epg.de/api/epg/sg.xml.gz"], ["free-epg-in", "https://www.free-epg.de/api/epg/in.xml.gz"], ["JM1", "https://epgshare01.online/epgshare01/epg_ripper_JM1.xml.gz"], ["free-epg-dk", "https://www.free-epg.de/api/epg/dk.xml.gz"], ["free-epg-pl", "https://www.free-epg.de/api/epg/pl.xml.gz"], ["free-epg-hr", "https://www.free-epg.de/api/epg/hr.xml.gz"], ["free-epg-rs", "https://www.free-epg.de/api/epg/rs.xml.gz"], ["free-epg-cz", "https://www.free-epg.de/api/epg/cz.xml.gz"], ["free-epg-bg", "https://www.free-epg.de/api/epg/bg.xml.gz"], ["free-epg-al", "https://www.free-epg.de/api/epg/al.xml.gz"], ["free-epg-br", "https://www.free-epg.de/api/epg/br.xml.gz"], ["free-epg-cy", "https://www.free-epg.de/api/epg/cy.xml.gz"], ["rytec-svn", "http://www.xmltvepg.nl/rytecSVN_SportMovies.xz"], ["free-epg-tr", "https://www.free-epg.de/api/epg/tr.xml.gz"], ["free-epg-it", "https://www.free-epg.de/api/epg/it.xml.gz"], ["free-epg-mt", "https://www.free-epg.de/api/epg/mt.xml.gz"], ["free-epg-ca", "https://www.free-epg.de/api/epg/ca.xml.gz"], ["DE1", "https://epgshare01.online/epgshare01/epg_ripper_DE1.xml.gz"], ["ES1", "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz"], ["FR1", "https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz"], ["UK1", "https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz"], ["PL1", "https://epgshare01.online/epgshare01/epg_ripper_PL1.xml.gz"], ["SG1", "https://epgshare01.online/epgshare01/epg_ripper_SG1.xml.gz"], ["PT1", "https://epgshare01.online/epgshare01/epg_ripper_PT1.xml.gz"], ["NL1", "https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz"], ["HK1", "https://epgshare01.online/epgshare01/epg_ripper_HK1.xml.gz"], ["CH1", "https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz"], ["BE2", "https://epgshare01.online/epgshare01/epg_ripper_BE2.xml.gz"], ["SE1", "https://epgshare01.online/epgshare01/epg_ripper_SE1.xml.gz"], ["MY1", "https://epgshare01.online/epgshare01/epg_ripper_MY1.xml.gz"], ["RO1", "https://epgshare01.online/epgshare01/epg_ripper_RO1.xml.gz"], ["AU1", "https://epgshare01.online/epgshare01/epg_ripper_AU1.xml.gz"], ["DK1", "https://epgshare01.online/epgshare01/epg_ripper_DK1.xml.gz"], ["NZ1", "https://epgshare01.online/epgshare01/epg_ripper_NZ1.xml.gz"], ["TR1", "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz"], ["TR3", "https://epgshare01.online/epgshare01/epg_ripper_TR3.xml.gz"], ["CA2", "https://epgshare01.online/epgshare01/epg_ripper_CA2.xml.gz"], ["BR2", "https://epgshare01.online/epgshare01/epg_ripper_BR2.xml.gz"], ["LT1", "https://epgshare01.online/epgshare01/epg_ripper_LT1.xml.gz"], ["PH2", "https://epgshare01.online/epgshare01/epg_ripper_PH2.xml.gz"], ["IE1", "https://epgshare01.online/epgshare01/epg_ripper_IE1.xml.gz"], ["IT1", "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz"], ["US2", "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz"], ["ID1", "https://epgshare01.online/epgshare01/epg_ripper_ID1.xml.gz"], ["BG1", "https://epgshare01.online/epgshare01/epg_ripper_BG1.xml.gz"], ["SK1", "https://epgshare01.online/epgshare01/epg_ripper_SK1.xml.gz"], ["ZA1", "https://epgshare01.online/epgshare01/epg_ripper_ZA1.xml.gz"], ["epg.pw-465006", "https://epg.pw/api/epg.xml?channel_id=465006"], ["IN1", "https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz"], ["RS1", "https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz"], ["HR1", "https://epgshare01.online/epgshare01/epg_ripper_HR1.xml.gz"], ["CZ1", "https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz"], ["AL1", "https://epgshare01.online/epgshare01/epg_ripper_AL1.xml.gz"], ["CY1", "https://epgshare01.online/epgshare01/epg_ripper_CY1.xml.gz"], ["MT1", "https://epgshare01.online/epgshare01/epg_ripper_MT1.xml.gz"], ["BEIN1", "https://epgshare01.online/epgshare01/epg_ripper_BEIN1.xml.gz"]];
+const SOURCES = [["dummy-clubs", "official:dummy-clubs"], ["official-arena-rs", "official:arena-rs"], ["official-arena-hr", "official:arena-hr"], ["official-arena-si", "official:arena-si"], ["official-arena-ba", "official:arena-ba"], ["official-golazo", "official:golazo"], ["official-ssport", "official:ssport"], ["official-astro", "official:astro"], ["official-bein-mena", "official:bein-mena"], ["official-now-hk", "official:now-hk"], ["official-bein-france", "official:bein-france"], ["official-movistar", "official:movistar"], ["official-spotv-id", "official:spotv-id"], ["official-bein-usa", "official:bein-usa"], ["official-cbs", "official:cbs"], ["official-premier-ph", "official:premier-ph"], ["teams-usa", "https://teams-usa.kamaldinhou.workers.dev/"], ["teams-ca-au", "https://teams-ca-au.kamaldinhou.workers.dev/"], ["morocco-epg", "https://morocco-epg.kamaldinhou.workers.dev/"], ["alkass-epg", "https://alkass-epg.kamaldinhou.workers.dev/"], ["epg.pw-480057", "https://epg.pw/api/epg.xml?channel_id=480057"], ["epg.pw-480054", "https://epg.pw/api/epg.xml?channel_id=480054"], ["free-epg-de", "https://www.free-epg.de/api/epg/de.xml.gz"], ["free-epg-at", "https://www.free-epg.de/api/epg/at.xml.gz"], ["free-epg-es", "https://www.free-epg.de/api/epg/es.xml.gz"], ["free-epg-fr", "https://www.free-epg.de/api/epg/fr.xml.gz"], ["free-epg-be", "https://www.free-epg.de/api/epg/be.xml.gz"], ["free-epg-ro", "https://www.free-epg.de/api/epg/ro.xml.gz"], ["free-epg-no", "https://www.free-epg.de/api/epg/no.xml.gz"], ["free-epg-hk", "https://www.free-epg.de/api/epg/hk.xml.gz"], ["free-epg-sg", "https://www.free-epg.de/api/epg/sg.xml.gz"], ["free-epg-in", "https://www.free-epg.de/api/epg/in.xml.gz"], ["JM1", "https://epgshare01.online/epgshare01/epg_ripper_JM1.xml.gz"], ["free-epg-dk", "https://www.free-epg.de/api/epg/dk.xml.gz"], ["free-epg-pl", "https://www.free-epg.de/api/epg/pl.xml.gz"], ["free-epg-hr", "https://www.free-epg.de/api/epg/hr.xml.gz"], ["free-epg-rs", "https://www.free-epg.de/api/epg/rs.xml.gz"], ["free-epg-cz", "https://www.free-epg.de/api/epg/cz.xml.gz"], ["free-epg-bg", "https://www.free-epg.de/api/epg/bg.xml.gz"], ["free-epg-al", "https://www.free-epg.de/api/epg/al.xml.gz"], ["free-epg-br", "https://www.free-epg.de/api/epg/br.xml.gz"], ["free-epg-cy", "https://www.free-epg.de/api/epg/cy.xml.gz"], ["rytec-svn", "http://www.xmltvepg.nl/rytecSVN_SportMovies.xz"], ["free-epg-tr", "https://www.free-epg.de/api/epg/tr.xml.gz"], ["free-epg-it", "https://www.free-epg.de/api/epg/it.xml.gz"], ["free-epg-mt", "https://www.free-epg.de/api/epg/mt.xml.gz"], ["free-epg-ca", "https://www.free-epg.de/api/epg/ca.xml.gz"], ["DE1", "https://epgshare01.online/epgshare01/epg_ripper_DE1.xml.gz"], ["ES1", "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz"], ["FR1", "https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz"], ["UK1", "https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz"], ["PL1", "https://epgshare01.online/epgshare01/epg_ripper_PL1.xml.gz"], ["SG1", "https://epgshare01.online/epgshare01/epg_ripper_SG1.xml.gz"], ["PT1", "https://epgshare01.online/epgshare01/epg_ripper_PT1.xml.gz"], ["NL1", "https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz"], ["HK1", "https://epgshare01.online/epgshare01/epg_ripper_HK1.xml.gz"], ["CH1", "https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz"], ["BE2", "https://epgshare01.online/epgshare01/epg_ripper_BE2.xml.gz"], ["SE1", "https://epgshare01.online/epgshare01/epg_ripper_SE1.xml.gz"], ["MY1", "https://epgshare01.online/epgshare01/epg_ripper_MY1.xml.gz"], ["RO1", "https://epgshare01.online/epgshare01/epg_ripper_RO1.xml.gz"], ["AU1", "https://epgshare01.online/epgshare01/epg_ripper_AU1.xml.gz"], ["DK1", "https://epgshare01.online/epgshare01/epg_ripper_DK1.xml.gz"], ["NZ1", "https://epgshare01.online/epgshare01/epg_ripper_NZ1.xml.gz"], ["TR1", "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz"], ["TR3", "https://epgshare01.online/epgshare01/epg_ripper_TR3.xml.gz"], ["CA2", "https://epgshare01.online/epgshare01/epg_ripper_CA2.xml.gz"], ["BR2", "https://epgshare01.online/epgshare01/epg_ripper_BR2.xml.gz"], ["LT1", "https://epgshare01.online/epgshare01/epg_ripper_LT1.xml.gz"], ["PH2", "https://epgshare01.online/epgshare01/epg_ripper_PH2.xml.gz"], ["IE1", "https://epgshare01.online/epgshare01/epg_ripper_IE1.xml.gz"], ["IT1", "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz"], ["US2", "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz"], ["ID1", "https://epgshare01.online/epgshare01/epg_ripper_ID1.xml.gz"], ["BG1", "https://epgshare01.online/epgshare01/epg_ripper_BG1.xml.gz"], ["SK1", "https://epgshare01.online/epgshare01/epg_ripper_SK1.xml.gz"], ["ZA1", "https://epgshare01.online/epgshare01/epg_ripper_ZA1.xml.gz"], ["epg.pw-465006", "https://epg.pw/api/epg.xml?channel_id=465006"], ["IN1", "https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz"], ["RS1", "https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz"], ["HR1", "https://epgshare01.online/epgshare01/epg_ripper_HR1.xml.gz"], ["CZ1", "https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz"], ["AL1", "https://epgshare01.online/epgshare01/epg_ripper_AL1.xml.gz"], ["CY1", "https://epgshare01.online/epgshare01/epg_ripper_CY1.xml.gz"], ["MT1", "https://epgshare01.online/epgshare01/epg_ripper_MT1.xml.gz"], ["BEIN1", "https://epgshare01.online/epgshare01/epg_ripper_BEIN1.xml.gz"]];
 
 // Playlist ID -> source ID (sources use different ID styles; audited 2026-12-31).
 // Output is rewritten back to the playlist ID.
@@ -997,7 +997,50 @@ const NAMES = {
  "Dundee.United.club": "Dundee United (Scotland)",
  "Dundee.club": "Dundee (Scotland)",
  "Celtic.club": "Celtic (Scotland)",
- "Aberdeen.club": "Aberdeen (Scotland)"
+ "Aberdeen.club": "Aberdeen (Scotland)",
+ "Arena.PREMIUM.1.ba": "Arena Sport Premium 1 (Bosnia)",
+ "Arena.PREMIUM.2.ba": "Arena Sport Premium 2 (Bosnia)",
+ "Arena.PREMIUM.3.ba": "Arena Sport Premium 3 (Bosnia)",
+ "Arena.PREMIUM.4.ba": "Arena Sport Premium 4 (Bosnia)",
+ "Arena.PREMIUM.5.ba": "Arena Sport Premium 5 (Bosnia)",
+ "Arena.Sport.1.ba": "Arena Sport 1 (Bosnia)",
+ "Arena.Sport.2.ba": "Arena Sport 2 (Bosnia)",
+ "Arena.Sport.3.ba": "Arena Sport 3 (Bosnia)",
+ "Arena.Sport.4.ba": "Arena Sport 4 (Bosnia)",
+ "Arena.Sport.5.ba": "Arena Sport 5 (Bosnia)",
+ "Arena.Sport.6.ba": "Arena Sport 6 (Bosnia)",
+ "Arena.Sport.7.ba": "Arena Sport 7 (Bosnia)",
+ "ArenaSport2.svn": "Arena Sport 2 (Slovenia)",
+ "Astro.Bola.2.my": "Astro Bola 2 (Malaysia)",
+ "Astro.Premier.League.4.my": "Astro Premier League 4 (Malaysia)",
+ "Astro.Premier.League.5.my": "Astro Premier League 5 (Malaysia)",
+ "Now.Sports.Premier.League.8.hk": "Now Sports Premier League 8 (Hong Kong)",
+ "Now.Sports.Premier.League.9.hk": "Now Sports Premier League 9 (Hong Kong)",
+ "NowSports2.hk": "Now Sports 2 (Hong Kong)",
+ "NowSports3.hk": "Now Sports 3 (Hong Kong)",
+ "beIN_SPORTS_XTRA3_Digital_Mono_AR.bein": "beIN Sports Xtra 3 (MENA)",
+ "beIN_SPORTS_XTRA4_Digital_Mono_AR.bein": "beIN Sports Xtra 4 (MENA)",
+ "beIN_SPORTS_XTRA5_Digital_Mono_AR.bein": "beIN Sports Xtra 5 (MENA)",
+ "beIN_SPORTS_XTRA6_Digital_Mono_AR.bein": "beIN Sports Xtra 6 (MENA)",
+ "beIN_SPORTS_XTRA7_Digital_Mono_AR.bein": "beIN Sports Xtra 7 (MENA)",
+ "beIN_SPORTS_XTRA8_Digital_Mono_AR.bein": "beIN Sports Xtra 8 (MENA)",
+ "beIN_SPORTS_XTRA9_Digital_Mono_AR.bein": "beIN Sports Xtra 9 (MENA)",
+ "beIN_SPORTS_MAX1_Digital_Mono_AR.bein": "beIN Sports Max 1 MENA (MENA)",
+ "beIN_SPORTS_MAX2_Digital_Mono_AR.bein": "beIN Sports Max 2 MENA (MENA)",
+ "beIN_SPORTS_MAX3_Digital_Mono_AR.bein": "beIN Sports Max 3 MENA (MENA)",
+ "beIN_SPORTS_MAX4_Digital_Mono_AR.bein": "beIN Sports Max 4 MENA (MENA)",
+ "beIN_SPORTS_MAX5_Digital_Mono_AR.bein": "beIN Sports Max 5 MENA (MENA)",
+ "beIN_SPORTS_MAX6_Digital_Mono_AR.bein": "beIN Sports Max 6 MENA (MENA)",
+ "beIN_SPORTS_AFC_Digital_Mono_AR.bein": "beIN Sports AFC (MENA)",
+ "beIN_SPORTS1_AFC_Digital_Mono_AR.bein": "beIN Sports 1 AFC (MENA)",
+ "beIN_SPORTS2_AFC_Digital_Mono_AR.bein": "beIN Sports 2 AFC (MENA)",
+ "beIN_SPORTS3_AFC_Digital_Mono_AR.bein": "beIN Sports 3 AFC (MENA)",
+ "beIN_SPORTS4_AFC_Digital_Mono_AR.bein": "beIN Sports 4 AFC (MENA)",
+ "beIN_SPORTS5_AFC_Digital_Mono_AR.bein": "beIN Sports 5 AFC (MENA)",
+ "beIN_SPORTS6_AFC_Digital_Mono_AR.bein": "beIN Sports 6 AFC (MENA)",
+ "beIN_SPORTS_NEWS_Digital_Mono_AR.bein": "beIN Sports News (MENA)",
+ "beIN_SPORTS_NBA_Digital_Mono_AR.bein": "beIN Sports NBA (MENA)",
+ "beIN_SPORTS_4K_HDR_Digital_Mono_AR.bein": "beIN Sports 4K HDR (MENA)"
 };
 
 // Reverse map: source ID -> [playlist IDs]
@@ -1415,6 +1458,658 @@ function dummyClubs() {
   return xml + "</tv>\n";
 }
 
+// ---- Official extractors merged 2027-01-01 (Kamal «دير خدمتك») ----
+
+async function officialArenaRs() {
+// Arena Sport (Serbia) EPG Worker — official guide from tvarenasport.com/tv-scheme
+// 18 channels: Premium 1-5, Tenis, Sport 1-10, Adrenalin, 1X2.
+// Data: embedded window.TV_SCHEMES JSON in the page HTML (7 days: yesterday..+5).
+// Times are Belgrade local (CET/CEST); emitted with the correct offset for the
+// date, so the build's UTC normalisation converts them properly.
+// Team names are in the MAIN title ("Burnley - Sheffield United");
+// category (league, Serbian) goes to sub-title, uzivo/snimak = live/replay.
+// NOTE: this is the SERBIAN lineup only — not Croatia (.hr) or Slovenia.
+
+const CHANNELS = {
+  "Arena Premium 1": ["Arena.PREMIUM.1.rs", "Arena Sport Premium 1 (Serbia)"],
+  "Arena Premium 2": ["Arena.PREMIUM.2.rs", "Arena Sport Premium 2 (Serbia)"],
+  "Arena Premium 3": ["Arena.PREMIUM.3.rs", "Arena Sport Premium 3 (Serbia)"],
+  "Arena Premium 4": ["Arena.PREMIUM.4.rs", "Arena Sport Premium 4 (Serbia)"],
+  "Arena Premium 5": ["Arena.PREMIUM.5.rs", "Arena Sport Premium 5 (Serbia)"],
+  "Arena Tenis": ["Arena.tenis.rs", "Arena Sport Tenis (Serbia)"],
+  "Arena Sport 1": ["Arena.Sport.1.rs", "Arena Sport 1 (Serbia)"],
+  "Arena Sport 2": ["Arena.Sport.2.rs", "Arena Sport 2 (Serbia)"],
+  "Arena Sport 3": ["Arena.Sport.3.rs", "Arena Sport 3 (Serbia)"],
+  "Arena Sport 4": ["Arena.Sport.4.rs", "Arena Sport 4 (Serbia)"],
+  "Arena Sport 5": ["Arena.Sport.5.rs", "Arena Sport 5 (Serbia)"],
+  "Arena Sport 6": ["Arena.Sport.6.rs", "Arena Sport 6 (Serbia)"],
+  "Arena Sport 7": ["Arena.Sport.7.rs", "Arena Sport 7 (Serbia)"],
+  "Arena Sport 8": ["Arena.Sport.8.rs", "Arena Sport 8 (Serbia)"],
+  "Arena Sport 9": ["Arena.Sport.9.rs", "Arena Sport 9 (Serbia)"],
+  "Arena Sport 10": ["Arena.Sport.10.rs", "Arena Sport 10 (Serbia)"],
+  "Adrenalin": ["Arena.Adrenalin.rs", "Arena Sport Adrenalin (Serbia)"],
+  "Arena 1X2": ["Arena.Sport.1x2..rs", "Arena Sport 1X2 (Serbia)"],
+};
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function cleanTitle(s) {
+  let t = String(s || "").replace(/\s+/g, " ").trim();
+  t = t.replace(/\s+vs\.?\s+/gi, " - ").replace(/\s*@\s*/g, " - ");
+  t = t.replace(/\s*[–—]\s*/g, " - "); // en/em dash -> hyphen
+  t = t.replace(/\s*:\s*/g, " : ");
+  return t;
+}
+
+// Belgrade offset (+0100 winter / +0200 summer) for a local date-time.
+function belgradeOffset(y, mo, d, h) {
+  const utcGuess = Date.UTC(y, mo - 1, d, h);
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Belgrade", hour12: false,
+    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit",
+  }).formatToParts(new Date(utcGuess));
+  const p = Object.fromEntries(parts.map(x => [x.type, +x.value]));
+  const asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour % 24);
+  const off = Math.round((asUtc - utcGuess) / 3600000);
+  return (off >= 0 ? "+" : "-") + String(Math.abs(off)).padStart(2, "0") + "00";
+}
+
+function fmt(y, mo, d, h, mi) {
+  const pad = n => String(n).padStart(2, "0");
+  return `${y}${pad(mo)}${pad(d)}${pad(h)}${pad(mi)}00 ${belgradeOffset(y, mo, d, h)}`;
+}
+
+async function buildArenaXml() {
+  const res = await fetch("https://www.tvarenasport.com/tv-scheme", {
+    headers: { "User-Agent": "Mozilla/5.0" },
+  });
+  if (!res.ok) throw new Error("tvarenasport " + res.status);
+  const html = await res.text();
+  const marker = "window.TV_SCHEMES = ";
+  const i = html.indexOf(marker);
+  if (i < 0) throw new Error("TV_SCHEMES not found");
+  // Balanced-brace extraction of the JSON object.
+  let depth = 0, inStr = false, escNext = false, end = -1;
+  for (let j = i + marker.length; j < html.length; j++) {
+    const c = html[j];
+    if (escNext) { escNext = false; continue; }
+    if (c === "\\") { escNext = true; continue; }
+    if (c === '"') inStr = !inStr;
+    if (inStr) continue;
+    if (c === "{") depth++;
+    else if (c === "}" && --depth === 0) { end = j + 1; break; }
+  }
+  const schemes = JSON.parse(html.slice(i + marker.length, end));
+
+  let out = '<?xml version="1.0" encoding="UTF-8"?>\n<tv>\n';
+  for (const [id, name] of Object.values(CHANNELS))
+    out += `<channel id="${esc(id)}"><display-name>${esc(name)}</display-name></channel>\n`;
+
+  for (const [siteName, [id]] of Object.entries(CHANNELS)) {
+    const days = schemes[siteName]?.days || {};
+    // Flatten, sort chronologically (site order is sometimes scrambled).
+    const progs = [];
+    for (const [date, day] of Object.entries(days))
+      for (const e of day.emisije || [])
+        if (e.time && e.content) progs.push({ date, ...e });
+    progs.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    for (let k = 0; k < progs.length; k++) {
+      const e = progs[k];
+      const [y, mo, d] = e.date.split("-").map(Number);
+      const [h, mi] = e.time.split(":").map(Number);
+      const start = fmt(y, mo, d, h, mi);
+      let stop;
+      const nxt = progs[k + 1];
+      if (nxt) {
+        const [ny, nmo, nd] = nxt.date.split("-").map(Number);
+        const [nh, nmi] = nxt.time.split(":").map(Number);
+        stop = fmt(ny, nmo, nd, nh, nmi);
+      } else {
+        const t = new Date(Date.UTC(y, mo - 1, d, h + 2, mi));
+        stop = fmt(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate(),
+                   t.getUTCHours(), t.getUTCMinutes());
+      }
+      if (stop <= start) continue;
+      const sub = [e.category, e.description === "uzivo" ? "Live" :
+                   e.description === "snimak" ? "Replay" : ""]
+                  .filter(Boolean).join(" : ");
+      out += `<programme start="${start}" stop="${stop}" channel="${esc(id)}">` +
+             `<title>${esc(cleanTitle(e.content))}</title>` +
+             (sub ? `<sub-title>${esc(sub)}</sub-title>` : "") +
+             `</programme>\n`;
+    }
+  }
+  return out + "</tv>\n";
+}
+
+
+return await buildArenaXml();
+}
+
+
+async function officialArenaHr() {
+// Arena Sport (Croatia) EPG Worker — official guide from tvarenasport.hr
+// Source: https://tvarenasport.hr/wp-content/tv-program.php (iframe of /tv-scheme/)
+// 10 channels Arena Sport 1-10, 7 days (past days may be empty).
+// Times are Zagreb local (CET/CEST); emitted with correct offset.
+// Team names in MAIN title; league in sub-title.
+
+const IDS = Array.from({length:10},(_,i)=>`Arena.Sport.${i+1}.HD.hr`);
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function strip(s){return String(s||"").replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();}
+function offset(y,mo,d,h){
+  const guess=Date.UTC(y,mo-1,d,h);
+  const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Zagreb",hour12:false,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit"}).formatToParts(new Date(guess));
+  const p=Object.fromEntries(parts.map(x=>[x.type,+x.value]));
+  const off=Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour%24)-guess)/3600000);
+  return (off>=0?"+":"-")+String(Math.abs(off)).padStart(2,"0")+"00";
+}
+function fmt(dt){const pad=n=>String(n).padStart(2,"0");return `${dt.getUTCFullYear()}${pad(dt.getUTCMonth()+1)}${pad(dt.getUTCDate())}${pad(dt.getUTCHours())}${pad(dt.getUTCMinutes())}00 ${offset(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate(),dt.getUTCHours())}`;}
+
+async function buildArenaCroatiaXml(){
+  const res=await fetch("https://tvarenasport.hr/wp-content/tv-program.php",{headers:{"User-Agent":"Mozilla/5.0"}});
+  if(!res.ok) throw new Error("tvarenasport.hr "+res.status);
+  const html=await res.text();
+  const chans=html.split('class="tv-scheme-chanel"').slice(1);
+  if(chans.length<10) throw new Error("channels not found: "+chans.length);
+  const now=new Date(); const year=now.getUTCFullYear();
+  let out=['<?xml version="1.0" encoding="UTF-8"?>','<tv>'];
+  IDS.forEach((id,i)=>out.push(`<channel id="${id}"><display-name>Arena Sport ${i+1} (Croatia)</display-name></channel>`));
+  chans.slice(0,10).forEach((ch,ci)=>{
+    const days=[...ch.matchAll(/(\d{2})\.(\d{2})\s*<\/span>/g)].map(m=>[+m[1],+m[2]]);
+    const items=ch.split('class="tv-scheme-new-slider-item"').slice(1);
+    const progs=[];
+    items.forEach((it,di)=>{
+      if(!days[di]) return;
+      const [dd,mm]=days[di];
+      let y=year; if(mm===12&&now.getUTCMonth()===0) y--; if(mm===1&&now.getUTCMonth()===11) y++;
+      for(const m of it.matchAll(/slider-content-top">\s*<span>(\d{2}):(\d{2})<\/span>[\s\S]*?slider-content-middle">\s*<span>(.*?)<\/span>[\s\S]*?<p>(.*?)<\/p>\s*<span>(.*?)<\/span>/g)){
+        const start=new Date(Date.UTC(y,mm-1,dd,+m[1],+m[2]));
+        progs.push({start,title:strip(m[4]),sub:strip(m[5]),cat:strip(m[3])});
+      }
+    });
+    progs.sort((a,b)=>a.start-b.start);
+    progs.forEach((p,i)=>{
+      let stop=progs[i+1]?.start; if(!stop||stop-p.start>6*3600000) stop=new Date(p.start.getTime()+2*3600000);
+      out.push(`<programme start="${fmt(p.start)}" stop="${fmt(stop)}" channel="${IDS[ci]}"><title>${esc(p.title)}</title>${p.sub?`<sub-title>${esc(p.sub)}</sub-title>`:""}${p.cat?`<category>${esc(p.cat)}</category>`:""}</programme>`);
+    });
+  });
+  out.push("</tv>");
+  return out.join("\n");
+}
+
+return await buildArenaCroatiaXml();
+}
+
+
+async function officialArenaSi() {
+// Arena Sport (Slovenia) EPG Worker — official guide tvarenasport.si/tv-spored
+// AJAX: POST /ajax/ajax_tv_guide.php action_type=load_program_scheme_for_day
+// Channels 8,1,2,3,4 = Premium 1, Sport 1-4. Ljubljana local time.
+// Team names in MAIN title; league in sub-title.
+const CH = {8:["ArenaSport1Premium.svn","Arena Sport Premium 1 (Slovenia)"],
+1:["ArenaSport1.svn","Arena Sport 1 (Slovenia)"],2:["ArenaSport2.svn","Arena Sport 2 (Slovenia)"],
+3:["ArenaSport3.svn","Arena Sport 3 (Slovenia)"],4:["ArenaSport4.svn","Arena Sport 4 (Slovenia)"]};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const strip=s=>String(s||"").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+function offset(y,mo,d,h){const g=Date.UTC(y,mo-1,d,h);const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Ljubljana",hour12:false,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit"}).formatToParts(new Date(g)).map(x=>[x.type,+x.value]));const off=Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour%24)-g)/3600000);return (off>=0?"+":"-")+String(Math.abs(off)).padStart(2,"0")+"00";}
+const fmt=(y,mo,d,h,mi)=>`${y}${String(mo).padStart(2,"0")}${String(d).padStart(2,"0")}${String(h).padStart(2,"0")}${String(mi).padStart(2,"0")}00 ${offset(y,mo,d,h)}`;
+async function buildArenaSloveniaXml(){
+  const progs={}; for(const k in CH) progs[k]=[];
+  const today=new Date();
+  for(let add=0;add<7;add++){
+    const dt=new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth(),today.getUTCDate()+add));
+    const date=dt.toISOString().slice(0,10);
+    const body=new URLSearchParams({action_type:"load_program_scheme_for_day",selected_date:date,channel_ids:"8,1,2,3,4",esport_channel_ids:"",layout_views:"vertical_view"});
+    const res=await fetch("https://www.tvarenasport.si/ajax/ajax_tv_guide.php",{method:"POST",headers:{"User-Agent":"Mozilla/5.0","Content-Type":"application/x-www-form-urlencoded","X-Requested-With":"XMLHttpRequest"},body});
+    if(!res.ok) continue;
+    const j=await res.json().catch(()=>null);
+    const html=j?.output?.vertical_view||"";
+    // split by channel scheme blocks
+    const parts=html.split(/vertical_program_scheme arenasport(\d+)/);
+    for(let i=1;i<parts.length;i+=2){
+      const ch=parts[i], seg=parts[i+1]||"";
+      const re=/first_column">\s*(\d{1,2}):(\d{2})[\s\S]*?class="title">([\s\S]*?)<\/div>(?:[\s\S]*?class="event">([\s\S]*?)<\/div>)?/g;
+      let m; while((m=re.exec(seg))){
+        const title=strip(m[3]); if(!title) continue;
+        progs[ch]?.push({date,h:+m[1],mi:+m[2],title,sub:strip(m[4]||"")});
+      }
+    }
+  }
+  let out='<?xml version="1.0" encoding="UTF-8"?>\n<tv>\n';
+  for(const [id,name] of Object.values(CH)) out+=`<channel id="${id}"><display-name>${esc(name)}</display-name></channel>\n`;
+  for(const [ch,[id]] of Object.entries(CH)){
+    const list=progs[ch].sort((a,b)=>a.date.localeCompare(b.date)||(a.h*60+a.mi)-(b.h*60+b.mi));
+    // dedupe
+    const seen=new Set(), uniq=list.filter(p=>{const k=p.date+p.h+":"+p.mi+p.title;return seen.has(k)?false:(seen.add(k),true);});
+    uniq.forEach((p,k)=>{
+      const [y,mo,d]=p.date.split("-").map(Number);
+      const start=fmt(y,mo,d,p.h,p.mi); let stop;
+      const n=uniq[k+1];
+      if(n){const [ny,nmo,nd]=n.date.split("-").map(Number);stop=fmt(ny,nmo,nd,n.h,n.mi);}
+      else{const t=new Date(Date.UTC(y,mo-1,d,p.h+2,p.mi));stop=fmt(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate(),t.getUTCHours(),t.getUTCMinutes());}
+      if(stop<=start)return;
+      out+=`<programme start="${start}" stop="${stop}" channel="${id}"><title>${esc(p.title.replace(/\s+vs\.?\s+/gi," - "))}</title>${p.sub?`<sub-title>${esc(p.sub)}</sub-title>`:""}</programme>\n`;
+    });
+  }
+  return out+"</tv>\n";
+}
+
+return await buildArenaSloveniaXml();
+}
+
+
+async function officialArenaBa() {
+// Arena Sport (Bosnia) EPG Worker — official tvarenasport.ba/tv-scheme
+// iframe https://tvarenaprogram.com/live/v2/ba ; 12 channels Premium 1-5, Sport 1-7.
+// Sarajevo local time. Team names in MAIN title; league in sub-title.
+const CH=[["Arena.PREMIUM.1.ba","Arena Sport Premium 1 (Bosnia)"],["Arena.PREMIUM.2.ba","Arena Sport Premium 2 (Bosnia)"],
+["Arena.PREMIUM.3.ba","Arena Sport Premium 3 (Bosnia)"],["Arena.PREMIUM.4.ba","Arena Sport Premium 4 (Bosnia)"],
+["Arena.PREMIUM.5.ba","Arena Sport Premium 5 (Bosnia)"],["Arena.Sport.1.ba","Arena Sport 1 (Bosnia)"],
+["Arena.Sport.2.ba","Arena Sport 2 (Bosnia)"],["Arena.Sport.3.ba","Arena Sport 3 (Bosnia)"],
+["Arena.Sport.4.ba","Arena Sport 4 (Bosnia)"],["Arena.Sport.5.ba","Arena Sport 5 (Bosnia)"],
+["Arena.Sport.6.ba","Arena Sport 6 (Bosnia)"],["Arena.Sport.7.ba","Arena Sport 7 (Bosnia)"]];
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const strip=s=>String(s||"").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+function offset(y,mo,d,h){const g=Date.UTC(y,mo-1,d,h);const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Sarajevo",hour12:false,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit"}).formatToParts(new Date(g)).map(x=>[x.type,+x.value]));const off=Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour%24)-g)/3600000);return (off>=0?"+":"-")+String(Math.abs(off)).padStart(2,"0")+"00";}
+const fmt=(y,mo,d,h,mi)=>`${y}${String(mo).padStart(2,"0")}${String(d).padStart(2,"0")}${String(h).padStart(2,"0")}${String(mi).padStart(2,"0")}00 ${offset(y,mo,d,h)}`;
+async function buildArenaBosniaXml(){
+  const res=await fetch("https://tvarenaprogram.com/live/v2/ba",{headers:{"User-Agent":"Mozilla/5.0"}});
+  if(!res.ok) throw new Error("tvarenaprogram ba "+res.status);
+  const html=await res.text();
+  const sections=html.split('tv-scheme-chanel-header-logo').slice(1);
+  if(sections.length<12) throw new Error("channels not found: "+sections.length);
+  const now=new Date(); const curY=now.getUTCFullYear(), curM=now.getUTCMonth()+1;
+  let out='<?xml version="1.0" encoding="UTF-8"?>\n<tv>\n';
+  for(const [id,name] of CH) out+=`<channel id="${id}"><display-name>${esc(name)}</display-name></channel>\n`;
+  sections.slice(0,12).forEach((seg,ci)=>{
+    const id=CH[ci][0];
+    const days=[...seg.matchAll(/<span>(\d{2})\.(\d{2})\s*<\/span>/g)].slice(0,7).map(m=>[+m[1],+m[2]]);
+    const sliders=seg.split('tv-scheme-new-slider-item').slice(1,8);
+    const progs=[];
+    sliders.forEach((daySeg,di)=>{
+      if(!days[di])return; const [d,mo]=days[di];
+      let y=curY; if(mo===1&&curM===12)y++; if(mo===12&&curM===1)y--;
+      const re=/slider-content-top">\s*<span>(\d{1,2}):(\d{2})<\/span>[\s\S]*?slider-content-bottom">\s*<p>([\s\S]*?)<\/p>\s*<span>([\s\S]*?)<\/span>/g;
+      let m; while((m=re.exec(daySeg))){const t=strip(m[3]); if(t)progs.push({y,mo,d,h:+m[1],mi:+m[2],title:t,sub:strip(m[4])});}
+    });
+    progs.sort((a,b)=>Date.UTC(a.y,a.mo-1,a.d,a.h,a.mi)-Date.UTC(b.y,b.mo-1,b.d,b.h,b.mi));
+    progs.forEach((p,k)=>{
+      const start=fmt(p.y,p.mo,p.d,p.h,p.mi); let stop; const n=progs[k+1];
+      if(n)stop=fmt(n.y,n.mo,n.d,n.h,n.mi);
+      else{const t=new Date(Date.UTC(p.y,p.mo-1,p.d,p.h+2,p.mi));stop=fmt(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate(),t.getUTCHours(),t.getUTCMinutes());}
+      if(stop<=start)return;
+      out+=`<programme start="${start}" stop="${stop}" channel="${id}"><title>${esc(p.title.replace(/\s+vs\.?\s+/gi," - "))}</title>${p.sub?`<sub-title>${esc(p.sub)}</sub-title>`:""}</programme>\n`;
+    });
+  });
+  return out+"</tv>\n";
+}
+
+return await buildArenaBosniaXml();
+}
+
+
+async function officialGolazo() {
+// CBS Sports Golazo Network — official Pluto TV guide (Paramount-owned)
+// ID unchanged: CBS.Sports.Golazo.Network.us2.teams
+// Pluto guide goes ~26h ahead; build runs every 6h.
+const ID = "CBS.Sports.Golazo.Network.us2.teams";
+const esc = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmt = d => d.toISOString().replace(/[-:T]/g,"").slice(0,14) + " +0000";
+async function golazoProgrammes() {
+  const now = new Date(); now.setUTCMinutes(0,0,0);
+  const stop = new Date(now.getTime() + 3*864e5);
+  const u = `https://api.pluto.tv/v2/channels/golazo-network?start=${now.toISOString()}&stop=${stop.toISOString()}`;
+  const r = await fetch(u, {headers:{"User-Agent":"Mozilla/5.0"}});
+  if (!r.ok) throw new Error("Pluto " + r.status);
+  const d = await r.json();
+  return (d.timelines||[]).map(t => {
+    const e = t.episode || {};
+    const title = (e.name||"CBS Sports Golazo Network").replace(/\s+vs\.\s+/g," - ").replace(/\s+--\s+/g," : ");
+    return {channel:ID, start:new Date(t.start), stop:new Date(t.stop), title, desc:e.description||""};
+  }).filter(p => p.stop > p.start);
+}
+
+const ps = await golazoProgrammes();
+if (!ps.length) throw new Error("golazo no programmes");
+return `<?xml version="1.0" encoding="UTF-8"?>\n<tv>\n<channel id="${ID}"><display-name>CBS Sports Golazo Network (USA)</display-name></channel>\n` +
+  ps.map(p=>`<programme start="${fmt(p.start)}" stop="${fmt(p.stop)}" channel="${ID}"><title>${esc(p.title)}</title>${p.desc?`<desc>${esc(p.desc)}</desc>`:""}</programme>`).join("\n") + "\n</tv>";
+}
+
+
+async function officialSSport() {
+// S Sport Turkey EPG — FULL schedule both channels.
+// ssport.tv/yayin-akisi closes connections from this server (geo/TLS block),
+// but its full schedule (Canlı toggle off: NBA Action, Moto GP, LaLiga Show...)
+// is carried verbatim in epgshare TR1 under SSport.tr / SSport.2.tr, +0300,
+// verified against Kamal's 2027-01-01 screenshot programme-for-programme.
+const NAMES = { "SSport.tr": "S Sport (Turkey)", "SSport.2.tr": "S Sport 2 (Turkey)" };
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const clean = s => s.replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim().replace(/\.$/,"");
+
+async function buildSSportXml() {
+  const res = await fetch("https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz");
+  if (!res.ok) throw new Error("TR1 " + res.status);
+  const xml = await new Response(res.body.pipeThrough(new DecompressionStream("gzip"))).text();
+  const progs = [];
+  for (const m of xml.matchAll(/<programme start="(\d{14} [+-]\d{4})" stop="(\d{14} [+-]\d{4})" channel="(SSport(?:\.2)?\.tr)">([\s\S]*?)<\/programme>/g)) {
+    const title = clean((m[4].match(/<title[^>]*>([\s\S]*?)<\/title>/) || [])[1] || "");
+    const sub = clean((m[4].match(/<desc[^>]*>([\s\S]*?)<\/desc>/) || [])[1] || "");
+    if (title) progs.push({ start: m[1], stop: m[2], ch: m[3], title, sub });
+  }
+  if (!progs.length) throw new Error("no programmes parsed");
+  const out = ['<?xml version="1.0" encoding="UTF-8"?>', "<tv>"];
+  for (const [id, name] of Object.entries(NAMES))
+    out.push(`<channel id="${id}"><display-name>${esc(name)}</display-name></channel>`);
+  progs.sort((a,b)=>a.start.localeCompare(b.start));
+  for (const p of progs)
+    out.push(`<programme start="${p.start}" stop="${p.stop}" channel="${p.ch}"><title>${esc(p.title)}</title>${p.sub?`<sub-title>${esc(p.sub)}</sub-title>`:""}</programme>`);
+  out.push("</tv>");
+  return out.join("\n");
+}
+
+return await buildSSportXml();
+}
+
+
+async function officialAstro() {
+// Astro Malaysia EPG Worker — official guide from astro.com.my/content/channels
+// API: contenthub-api.eco.astro.com.my/api/v2/search-linear
+//   ?platform=acm&channelGuide=true&genreKey=sports&scheduleDate=YYYY-MM-DD
+// 7 days (today MYT .. +6), times Malaysia +0800 (build normalises to UTC).
+// Team names in MAIN title ("PL : Leeds - Everton"); Malay "lwn" (= vs)
+// and "vs" converted to " - ", space before colon per guide rules.
+// NOTE: Astro Cricket no longer in official lineup (CricBuzz CH832 instead);
+// Arena Bola 2 / Premier League 4-5 exist officially, IDs proposed, not in build yet.
+
+const CHANNELS = {
+  235: ["Astro.Arena.my", "Astro Arena (Malaysia)"],
+  457: ["Astro.Arena.2.my", "Astro Stadium (Malaysia)"], // official: Stadium Astro
+  486: ["Astro.Bola.my", "Astro Bola (Malaysia)"],       // official: Arena Bola
+  487: ["Astro.Bola.2.my", "Astro Bola 2 (Malaysia)"],   // official: Arena Bola 2 (new)
+  308: ["Astro.Sports.UHD.my", "Astro Sports UHD (Malaysia)"],
+  543: ["Astro.Grandstand.my", "Astro Grandstand (Malaysia)"],
+  536: ["Astro.Premier.League.my", "Astro Premier League (Malaysia)"],
+  537: ["Astro.Premier.League.2.my", "Astro Premier League 2 (Malaysia)"],
+  538: ["Astro.Premier.League.3.my", "Astro Premier League 3 (Malaysia)"],
+  568: ["Astro.Premier.League.4.my", "Astro Premier League 4 (Malaysia)"], // new
+  570: ["Astro.Premier.League.5.my", "Astro Premier League 5 (Malaysia)"], // new
+  539: ["Astro.Football.my", "Astro Football (Malaysia)"],
+  542: ["Astro.Sports.Plus.my", "Astro Sports Plus (Malaysia)"],
+};
+
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function cleanTitle(s) {
+  return String(s || "").replace(/\s+/g, " ").trim()
+    .replace(/\s+(?:vs\.?|lwn)\s+/gi, " - ")
+    .replace(/\s*[–—]\s*/g, " - ")
+    .replace(/\s*:\s*/g, " : ").replace(/\s+:\s*$/, "");
+}
+
+// "2027-01-02T03:50:00+08:00" -> "20270102035000 +0800"
+const fmt = iso => iso.replace(/[-:T]/g, "").slice(0, 14) + " +0800";
+
+function mytDate(offsetDays) {
+  const now = new Date(Date.now() + 8 * 3600e3 + offsetDays * 86400e3);
+  return now.toISOString().slice(0, 10);
+}
+
+async function buildAstroXml() {
+  const seen = new Set();
+  const programmes = [];
+  for (let d = 0; d < 7; d++) {
+    const url = "https://contenthub-api.eco.astro.com.my/api/v2/search-linear" +
+      `?platform=acm&channelGuide=true&genreKey=sports&scheduleDate=${mytDate(d)}` +
+      "&channelOrderBy=stbNumber,asc&channelLimit=500";
+    const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
+    if (!res.ok) throw new Error("astro api " + res.status);
+    const data = (await res.json())?.response?.channels?.data || [];
+    for (const ch of data) {
+      const map = CHANNELS[ch.id];
+      if (!map) continue;
+      for (const p of ch.schedule || []) {
+        const key = ch.id + "|" + (p.siTrafficKey || p.eventStartMyt + p.title);
+        if (seen.has(key) || !p.eventStartMyt || !p.eventEndMyt) continue;
+        seen.add(key);
+        programmes.push({ id: map[0], start: fmt(p.eventStartMyt),
+          stop: fmt(p.eventEndMyt), title: cleanTitle(p.title) });
+      }
+    }
+  }
+  if (!programmes.length) throw new Error("no programmes");
+  programmes.sort((a, b) => a.id.localeCompare(b.id) || a.start.localeCompare(b.start));
+  let out = '<?xml version="1.0" encoding="UTF-8"?>\n<tv>\n';
+  for (const [id, name] of Object.values(CHANNELS))
+    out += `<channel id="${esc(id)}"><display-name>${esc(name)}</display-name></channel>\n`;
+  for (const p of programmes)
+    out += `<programme start="${p.start}" stop="${p.stop}" channel="${esc(p.id)}">` +
+           `<title>${esc(p.title)}</title></programme>\n`;
+  return out + "</tv>\n";
+}
+
+
+return await buildAstroXml();
+}
+
+
+async function officialBeinMena() {
+// beIN SPORTS MENA EPG Worker — official guide from beinsports.com/en-mena/tv-guide
+// 17 channels: 1-9, XTRA 1/2, English 1/2, French 1/2, FTA (Global), 4K.
+// IDs are Kamal's existing .bein IDs, unchanged.
+// Data: site's own API https://www.beinsports.com/api/opta/tv-event
+// (channel list: /api/opta/tv-channel?region=en-mena). Times UTC (Z), +0000.
+// Window: yesterday .. +7 days (API limit 3000 rows).
+// Team names are in the MAIN title ("Fulham vs Arsenal - English Premier
+// League ..."), converted to "Fulham - Arsenal : English Premier League ...".
+const CHANNELS = [
+  // [site channel UUID, xmltv id, display name]
+  ["7836FEA9-6B39-4A1A-8352-DC5FCB97A16C", "beIN_SPORTS1_DIGITAL_Mono_AR.bein", "beIN Sports 1 MENA (MENA)"],
+  ["FD1DD7DD-1E7B-4AA2-8682-BFA17338E653", "beIN_SPORTS2_DIGITAL_Mono_AR.bein", "beIN Sports 2 MENA (MENA)"],
+  ["8AEA2426-D451-4BA5-BF48-114A1F04B1A8", "beIN_SPORTS3_DIGITAL_Mono_AR.bein", "beIN Sports 3 MENA (MENA)"],
+  ["DB9361E8-B3EB-4D6F-9A82-75B5F09E2F92", "beIN_SPORTS4_DIGITAL_Mono_AR.bein", "beIN Sports 4 MENA (MENA)"],
+  ["964E6246-CA95-410B-82C4-EA75DD979435", "beIN_SPORTS5_DIGITAL_Mono_AR.bein", "beIN Sports 5 MENA (MENA)"],
+  ["E24D9C11-A8B4-4C7F-AD3E-B3364FB6D5A2", "beIN_SPORTS6_DIGITAL_Mono-d-1_AR.bein", "beIN Sports 6 MENA (MENA)"],
+  ["A892063B-A5D9-4199-95AC-6A214515FA6B", "beIN_SPORTS7_DIGITAL_Mono_AR.bein", "beIN Sports 7 MENA (MENA)"],
+  ["0F8D20A4-D46C-4B18-9242-8E7B3E978FF8", "logos-_beINSPORTS8_AR.bein", "beIN Sports 8 MENA (MENA)"],
+  ["5C08D9D3-C713-4F1F-947E-87C761428B9B", "logos-_beINSPORTS9_AR.bein", "beIN Sports 9 MENA (MENA)"],
+  ["E3B37FA0-E582-45B2-BB8E-516E1A714EF6", "beIN_SPORTS_XTRA1_Digital_Mono_AR.bein", "beIN Sports Xtra 1 (MENA)"],
+  ["27E67022-B943-4913-9AF3-AFD3DAC9854B", "beIN_SPORTS_XTRA2_Digital_Mono_AR.bein", "beIN Sports Xtra 2 (MENA)"],
+  ["8C1EC4FC-35E6-4866-A75D-37FCFAE18839", "beIN_SPORTS1_ENGLISH_Digital_Mono_AR.bein", "beIN Sports English 1 (MENA)"],
+  ["846C79D6-18F8-4A4D-ACFA-2C18DCCB6398", "beIN_SPORTS2_ENGLISH_Digital_Mono_AR.bein", "beIN Sports English 2 (MENA)"],
+  ["93000494-0DF8-4107-AF0E-1C99D3DBB2EC", "beIN_SPORTS1_FRENCH_Digital_Mono_AR.bein", "beIN Sports French 1 (MENA)"],
+  ["9B969275-E59C-4DD1-8FCA-8B01EAE04909", "beIN_SPORTS2_FRENCH_Digital_Mono_AR.bein", "beIN Sports French 2 (MENA)"],
+  ["84F7E0C1-D47A-4444-BBA8-C50BB8D2C5A8", "bein_SPORTS_FTA_DIGITAL_Mono_AR.bein", "beIN Sports Global (MENA)"],
+  ["67DD49E9-E3A2-4B3A-94B8-88C620A4DFB1", "4k_DIGITAL_Mono_AR.bein", "beIN 4K (MENA)"],
+  ["CDF1A4C8-26DD-4C33-A239-F729A3B09295", "beIN_SPORTS_XTRA3_Digital_Mono_AR.bein", "beIN Sports Xtra 3 (MENA)"],
+  ["7A8040D9-7BAF-477E-B9F7-8BAB88F677E8", "beIN_SPORTS_XTRA4_Digital_Mono_AR.bein", "beIN Sports Xtra 4 (MENA)"],
+  ["51D28C47-7B79-4007-81A3-BFDF9BC65A3B", "beIN_SPORTS_XTRA5_Digital_Mono_AR.bein", "beIN Sports Xtra 5 (MENA)"],
+  ["9ABD32F9-C6D9-4DD5-B936-2C7E6546292E", "beIN_SPORTS_XTRA6_Digital_Mono_AR.bein", "beIN Sports Xtra 6 (MENA)"],
+  ["1752F091-A114-4629-BED4-46E0BB488A24", "beIN_SPORTS_XTRA7_Digital_Mono_AR.bein", "beIN Sports Xtra 7 (MENA)"],
+  ["CD634732-20D1-4137-94E7-939DE93D056D", "beIN_SPORTS_XTRA8_Digital_Mono_AR.bein", "beIN Sports Xtra 8 (MENA)"],
+  ["522050CE-EBD3-43EA-B636-42B034FDC05C", "beIN_SPORTS_XTRA9_Digital_Mono_AR.bein", "beIN Sports Xtra 9 (MENA)"],
+  ["2FB43094-3598-43C1-A3BA-44BFB40092E0", "beIN_SPORTS_MAX1_Digital_Mono_AR.bein", "beIN Sports Max 1 MENA (MENA)"],
+  ["008F0EA9-FCD9-4E8C-849A-913979E7450A", "beIN_SPORTS_MAX2_Digital_Mono_AR.bein", "beIN Sports Max 2 MENA (MENA)"],
+  ["7783DC02-4527-4094-9EE3-CDA8E093E4EB", "beIN_SPORTS_MAX3_Digital_Mono_AR.bein", "beIN Sports Max 3 MENA (MENA)"],
+  ["5B15611A-5F9D-4EF0-89A6-677C9CA2BD5D", "beIN_SPORTS_MAX4_Digital_Mono_AR.bein", "beIN Sports Max 4 MENA (MENA)"],
+  ["F7215920-CCF9-4DBB-8B9D-152E232FA549", "beIN_SPORTS_MAX5_Digital_Mono_AR.bein", "beIN Sports Max 5 MENA (MENA)"],
+  ["DC04009D-7E18-4D1C-BA7F-7269B8F8D065", "beIN_SPORTS_MAX6_Digital_Mono_AR.bein", "beIN Sports Max 6 MENA (MENA)"],
+  ["10A2A142-F98C-4706-9FD0-2D3C36045D63", "beIN_SPORTS_AFC_Digital_Mono_AR.bein", "beIN Sports AFC (MENA)"],
+  ["0CB3E227-4376-4545-AB64-D6C390F644D8", "beIN_SPORTS1_AFC_Digital_Mono_AR.bein", "beIN Sports 1 AFC (MENA)"],
+  ["EEB3E4E8-0F9D-4735-943C-AEA3E39C87DE", "beIN_SPORTS2_AFC_Digital_Mono_AR.bein", "beIN Sports 2 AFC (MENA)"],
+  ["A2D36A21-00D5-4001-A443-81CF2C06553F", "beIN_SPORTS3_AFC_Digital_Mono_AR.bein", "beIN Sports 3 AFC (MENA)"],
+  ["42680C3C-580F-43DA-BDD8-02651BD10F32", "beIN_SPORTS4_AFC_Digital_Mono_AR.bein", "beIN Sports 4 AFC (MENA)"],
+  ["B0DBD19A-9F44-4197-BD09-2B6A5F315F3B", "beIN_SPORTS5_AFC_Digital_Mono_AR.bein", "beIN Sports 5 AFC (MENA)"],
+  ["2BF668DF-1B76-4199-88CE-8691FD86AD8C", "beIN_SPORTS6_AFC_Digital_Mono_AR.bein", "beIN Sports 6 AFC (MENA)"],
+  ["7B558284-F996-4123-9584-1E5D01844270", "beIN_SPORTS_NEWS_Digital_Mono_AR.bein", "beIN Sports News (MENA)"],
+  ["2F518547-2269-4C07-93D5-2733397472BD", "beIN_SPORTS_NBA_Digital_Mono_AR.bein", "beIN Sports NBA (MENA)"],
+  ["0FDFD504-8B55-493E-843A-1BBB3877842C", "beIN_SPORTS_4K_HDR_Digital_Mono_AR.bein", "beIN Sports 4K HDR (MENA)"],
+];
+
+function esc(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// Guide writing rules: space before colon, "A - B" not vs/at/@ or "A / B".
+function cleanTitle(s) {
+  let t = String(s || "").replace(/\s+/g, " ").trim();
+  const vs = /\s+vs\.?\s+/i.test(t);
+  t = t.replace(/\s+vs\.?\s+/gi, " - ");
+  if (vs) { const i = t.indexOf(" - ", t.indexOf(" - ") + 3); if (i > 0) t = t.slice(0, i) + " : " + t.slice(i + 3); }
+  t = t.replace(/\s*@\s*/g, " - ");
+  t = t.replace(/\s+\/\s+/g, " - ");
+  t = t.replace(/\s*:\s*/g, " : ");
+  t = t.replace(/\s+--\s+/g, " : ");
+  return t;
+}
+
+function fmt(iso) {
+  // "2027-01-01T12:00:00.000Z" -> "20270101120000 +0000"
+  return iso.replace(/[-:T]/g, "").slice(0, 14) + " +0000";
+}
+
+async function buildBeinMenaXml() {
+    const now = Date.now();
+    const params = new URLSearchParams({
+      limit: "10000",
+      startBefore: new Date(now + 7 * 86400000).toISOString(),
+      endAfter: new Date(now - 86400000).toISOString(),
+    });
+    for (const [uuid] of CHANNELS) params.append("channelIds", uuid);
+    const res = await fetch(
+      "https://www.beinsports.com/api/opta/tv-event?" + params,
+      {
+        headers: {
+          "User-Agent": "Mozilla/5.0",
+          Referer: "https://www.beinsports.com/en-mena/tv-guide",
+        },
+      }
+    );
+    const data = res.ok ? await res.json() : { rows: [] };
+    const byUuid = new Map(CHANNELS.map(([uuid, id]) => [uuid, id]));
+
+    let xml =
+      '<?xml version="1.0" encoding="UTF-8"?>\n<tv generator-info-name="beIN SPORTS MENA EPG">\n';
+    for (const [, id, name] of CHANNELS) {
+      xml += `  <channel id="${esc(id)}"><display-name>${esc(name)}</display-name></channel>\n`;
+    }
+    const rows = (data.rows || [])
+      .filter((r) => byUuid.has(r.channelId) && r.endDate > r.startDate)
+      .sort((a, b) => (a.startDate < b.startDate ? -1 : 1));
+    const seen = new Set();
+    for (const r of rows) {
+      const id = byUuid.get(r.channelId);
+      const title = cleanTitle(r.title);
+      const sub = cleanTitle(r.data && r.data.subTitle);
+      const key = id + r.startDate + title + sub;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      xml += `  <programme start="${fmt(r.startDate)}" stop="${fmt(r.endDate)}" channel="${esc(id)}"><title>${esc(title)}</title>`;
+      if (sub && sub.toLowerCase() !== title.toLowerCase())
+        xml += `<sub-title>${esc(sub)}</sub-title>`;
+      if (r.category) xml += `<category>${esc(r.category)}</category>`;
+      xml += `</programme>\n`;
+    }
+    xml += "</tv>\n";
+    if (!rows.length) throw new Error('bein-mena no rows');
+    return xml;
+}
+
+return await buildBeinMenaXml();
+}
+
+
+async function officialNowHk() {
+// Now Sports (Hong Kong) official EPG — nowplayer.now.com/tvguide/channeldetail/<ch>/1
+// Sports channels only. Times Hong Kong (+0800); 7 days in one page (day1..day7).
+const CH = [
+  [611,"Now.Sports.4K.1.hk","Now Sports 4K 1 (Hong Kong)"],
+  [612,"Now.Sports.2.hk","Now Sports 4K 2 (Hong Kong)"],
+  [613,"Now.Sports.3.hk","Now Sports 4K 3 (Hong Kong)"],
+  [620,"NowSportsPremierLeagueTV.hk","Now Sports Premier League TV (Hong Kong)"],
+  [621,"NowSportsPremierLeague1.hk","Now Sports Premier League 1 (Hong Kong)"],
+  [622,"NowSportsPremierLeague2.hk","Now Sports Premier League 2 (Hong Kong)"],
+  [623,"Now.Sports.Premier.League.3.hk","Now Sports Premier League 3 (Hong Kong)"],
+  [624,"NowSportsPremierLeague4.hk","Now Sports Premier League 4 (Hong Kong)"],
+  [625,"Now.Sports.Premier.League.5.hk","Now Sports Premier League 5 (Hong Kong)"],
+  [626,"Now.Sports.Premier.League.6.hk","Now Sports Premier League 6 (Hong Kong)"],
+  [627,"Now.Sports.Premier.League.7.hk","Now Sports Premier League 7 (Hong Kong)"],
+  [628,"Now.Sports.Premier.League.8.hk","Now Sports Premier League 8 (Hong Kong)"],
+  [629,"Now.Sports.Premier.League.9.hk","Now Sports Premier League 9 (Hong Kong)"],
+  [630,"Now.Sports.Prime.hk","Now Sports Prime (Hong Kong)"],
+  [631,"Now.Sports.1.hk","Now Sports 1 (Hong Kong)"],
+  [632,"NowSports2.hk","Now Sports 2 (Hong Kong)"],
+  [633,"NowSports3.hk","Now Sports 3 (Hong Kong)"],
+  [634,"Now.Sports.4.hk","Now Sports 4 (Hong Kong)"],
+  [635,"Now.Sports.5.hk","Now Sports 5 (Hong Kong)"],
+  [636,"Now.Sports.6.hk","Now Sports 6 (Hong Kong)"],
+  [637,"Now.Sports.7.hk","Now Sports 7 (Hong Kong)"],
+];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const clean=s=>esc(s.replace(/&nbsp;/g," ").replace(/\s+/g," ").trim()
+  .replace(/\s*\[Live\]\s*/i,"").replace(/\s+vs\.?\s+/i," - "));
+function fmt(d){ // d = Date in UTC representing HK wall time
+  const p=n=>String(n).padStart(2,"0");
+  return `${d.getUTCFullYear()}${p(d.getUTCMonth()+1)}${p(d.getUTCDate())}${p(d.getUTCHours())}${p(d.getUTCMinutes())}00 +0800`;
+}
+async function buildNowSportsXml(){
+  const out=['<?xml version="1.0" encoding="UTF-8"?>','<tv>'];
+  for(const [,id,name] of CH) out.push(`<channel id="${id}"><display-name>${esc(name)}</display-name></channel>`);
+  let total=0;
+  for(const [num,id] of CH){
+    const res=await fetch(`https://nowplayer.now.com/tvguide/channeldetail/${num}/1`,{headers:{"User-Agent":"Mozilla/5.0"}});
+    if(!res.ok) continue;
+    const html=await res.text();
+    // day tabs: weekday + day-of-month, in order
+    const tabs=[...html.matchAll(/showDay\((\d)\)[^>]*>.*?<[^>]*>\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s*<[^>]*>\s*<[^>]*>\s*(\d{1,2})\s*</gs)];
+    // HK today
+    const hk=new Date(Date.now()+8*3600e3);
+    const progs=[];
+    for(let day=1;day<=7;day++){
+      const sec=html.split(`id="day${day}"`)[1];
+      if(!sec) continue;
+      const body=sec.split(`id="day${day+1}"`)[0];
+      const dom=tabs[day-1]?+tabs[day-1][2]:hk.getUTCDate()+day-1;
+      const base=new Date(Date.UTC(hk.getUTCFullYear(),hk.getUTCMonth(),hk.getUTCDate()+day-1));
+      if(base.getUTCDate()!==dom && day===1){ /* trust tab */ }
+      const txt=body.replace(/<script.*?<\/script>/gs," ").replace(/<[^>]+>/g,"\n")
+        .split("\n").map(s=>s.trim()).filter(Boolean);
+      for(let i=0;i<txt.length;i++){
+        const m=txt[i].match(/^(\d{1,2}):(\d{2})(AM|PM)$/);
+        if(!m) continue;
+        let title=txt[i+1]==="&nbsp;"?txt[i+2]:txt[i+1];
+        if(!title||/^\d{1,2}:\d{2}[AP]M$/.test(title)) continue;
+        let h=+m[1]%12; if(m[3]==="PM")h+=12;
+        const start=new Date(base); start.setUTCHours(h,+m[2],0,0);
+        progs.push({start,title:clean(title)});
+      }
+    }
+    progs.sort((a,b)=>a.start-b.start);
+    for(let i=0;i<progs.length;i++){
+      const stop=progs[i+1]?progs[i+1].start:new Date(progs[i].start.getTime()+2*3600e3);
+      if(stop<=progs[i].start) continue;
+      out.push(`<programme start="${fmt(progs[i].start)}" stop="${fmt(stop)}" channel="${id}"><title>${progs[i].title}</title></programme>`);
+      total++;
+    }
+  }
+  out.push("</tv>");
+  if(!total) throw new Error("now-hk no programmes");
+  return out.join("\n");
+}
+
+return await buildNowSportsXml();
+}
+
+
 async function officialXml(url) {
   if (url === "official:dummy-clubs") return dummyClubs();
   if (url === "official:movistar") return officialMovistar();
@@ -1423,6 +2118,15 @@ async function officialXml(url) {
   if (url === "official:bein-france") return officialBeinFrance();
   if (url === "official:cbs") return officialCbs();
   if (url === "official:premier-ph") return officialPremierPh();
+  if (url === "official:arena-rs") return officialArenaRs();
+  if (url === "official:arena-hr") return officialArenaHr();
+  if (url === "official:arena-si") return officialArenaSi();
+  if (url === "official:arena-ba") return officialArenaBa();
+  if (url === "official:golazo") return officialGolazo();
+  if (url === "official:ssport") return officialSSport();
+  if (url === "official:astro") return officialAstro();
+  if (url === "official:bein-mena") return officialBeinMena();
+  if (url === "official:now-hk") return officialNowHk();
   throw new Error("unknown official source " + url);
 }
 
